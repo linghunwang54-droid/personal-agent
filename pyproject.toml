@@ -1,0 +1,28 @@
+[project]
+name = "personal-agent"
+version = "0.1.0"
+description = "A beginner-friendly local personal assistant agent built with Python and the OpenAI Agents SDK."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "chromadb>=0.5.0",
+    "openai>=1.68.0",
+    "openai-agents>=0.3.0",
+    "pypdf>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+personal-agent = "personal_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
