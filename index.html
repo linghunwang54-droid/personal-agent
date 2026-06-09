@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Agent 开发知识地图：从基础概念、Tool Calling、RAG 到 LangGraph、n8n、MCP、评估与产品化。">
-  <meta name="app-version" content="learning-map-workbench-v10-no-gaps">
-  <title>Agent 开发知识地图</title>
+  <meta name="description" content="Agent 开发学习控制台：按阶段学习 Agent、Tool Calling、RAG、LangGraph、n8n、MCP、评估、安全与产品化。">
+  <meta name="app-version" content="agent-learning-console-v2">
+  <title>Agent 开发学习控制台</title>
   <style>
     :root {
-      --bg: #f4f1ea;
-      --surface: #fffdfa;
-      --surface-2: #f8faf7;
-      --ink: #17201d;
-      --muted: #66726c;
-      --line: #d9ded6;
-      --blue: #1d5f8a;
-      --teal: #087f8c;
-      --green: #3f7d45;
-      --clay: #a65338;
-      --plum: #6b4e8f;
-      --amber: #b7791f;
-      --red: #b44335;
-      --shadow: 0 18px 50px rgba(34, 42, 37, 0.1);
+      --bg: #f4f7f6;
+      --panel: #ffffff;
+      --panel-soft: #f1f6f5;
+      --ink: #131a17;
+      --muted: #65736e;
+      --line: #d8e2df;
+      --line-strong: #bdcbc7;
+      --brand: #087f8c;
+      --brand-dark: #075f69;
+      --green: #3d7a4d;
+      --plum: #69518c;
+      --amber: #a66b17;
+      --red: #a94635;
+      --dark: #101815;
       --radius: 8px;
+      --shadow: 0 18px 48px rgba(24, 32, 29, 0.09);
     }
 
     * { box-sizing: border-box; }
@@ -31,136 +32,198 @@
     body {
       margin: 0;
       background:
-        linear-gradient(180deg, rgba(244, 241, 234, 0.96), rgba(244, 241, 234, 1)),
+        linear-gradient(180deg, rgba(244, 247, 246, 0.94), #f4f7f6 360px),
         url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80");
-      background-attachment: fixed;
       background-size: cover;
+      background-attachment: fixed;
       color: var(--ink);
       font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.58;
     }
 
-    a {
-      color: var(--blue);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 3px;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--brand-dark); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    h1, h2, h3, h4, p { margin: 0; }
 
     .wrap {
-      width: min(1160px, calc(100% - 32px));
+      width: min(1180px, calc(100% - 32px));
       margin: 0 auto;
     }
 
-    .hero {
-      padding: 34px 0 22px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(216, 226, 223, 0.9);
+      background: rgba(244, 247, 246, 0.9);
+      backdrop-filter: blur(16px);
     }
 
-    .hero-grid {
+    .topbar-inner {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--dark);
+      box-shadow: inset 0 0 0 8px var(--brand);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .console {
+      padding: 30px 0 76px;
+    }
+
+    .control-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.28fr) minmax(320px, 0.72fr);
+      gap: 16px;
       align-items: stretch;
     }
 
-    .hero-main,
-    .progress-card,
+    .hero-panel,
+    .progress-panel,
+    .stage-card,
+    .workspace,
     .module-card,
-    .detail,
-    .compare-card,
-    .path-step,
-    .section-panel,
-    .command-panel {
-      background: rgba(255, 253, 250, 0.94);
+    .project-card,
+    .command-card {
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
-    .hero-main {
-      padding: 28px;
-      min-height: 360px;
+    .hero-panel {
+      padding: 24px;
       display: grid;
       align-content: space-between;
+      min-height: 294px;
     }
 
     .eyebrow {
-      margin: 0 0 10px;
-      color: var(--clay);
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin: 0;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0;
     }
 
     h1 {
-      max-width: 840px;
-      font-size: clamp(42px, 7vw, 78px);
-      line-height: 1.02;
+      max-width: 720px;
+      margin-top: 12px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.06;
       letter-spacing: 0;
     }
 
     .hero-copy {
       max-width: 760px;
-      margin-top: 20px;
-      color: #39423d;
-      font-size: 19px;
+      margin-top: 18px;
+      color: #3e4943;
+      font-size: 18px;
     }
 
-    .hero-actions {
+    .primary-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
-    .link-button {
+    .button {
+      min-height: 40px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
       padding: 0 14px;
-      border: 1px solid #bfc9c2;
+      border: 1px solid var(--line-strong);
       border-radius: var(--radius);
-      background: #ffffff;
+      background: #fff;
       color: var(--ink);
-      font-weight: 800;
+      font-weight: 900;
       text-decoration: none;
-      white-space: nowrap;
     }
 
-    .link-button.primary {
-      border-color: var(--teal);
-      background: var(--teal);
+    .button.primary {
+      border-color: var(--brand);
+      background: var(--brand);
       color: #fff;
     }
 
-    .progress-card {
-      padding: 22px;
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      min-height: 26px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .pill.core { background: #e8f3f7; color: #1d5f8a; border-color: #c6dce8; }
+    .pill.data { background: #e7f4ec; color: var(--green); border-color: #c9dfd1; }
+    .pill.framework { background: #f0ecf8; color: var(--plum); border-color: #d9d0e9; }
+    .pill.automation { background: #fff2db; color: var(--amber); border-color: #ecd6ac; }
+    .pill.safety { background: #fae9e5; color: var(--red); border-color: #e8c9c2; }
+    .pill.product { background: #edece6; color: #52564e; border-color: #d9d6cc; }
+
+    .progress-panel {
+      padding: 20px;
       display: grid;
       gap: 16px;
       align-content: start;
     }
 
-    .progress-title {
+    .progress-head {
       display: flex;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       align-items: start;
     }
 
-    .progress-title strong {
+    .progress-head strong {
       display: block;
-      color: var(--teal);
+      color: var(--brand-dark);
       font-size: 34px;
       line-height: 1;
     }
@@ -168,227 +231,197 @@
     .muted { color: var(--muted); }
 
     .meter {
-      height: 12px;
+      height: 10px;
       overflow: hidden;
       border-radius: 999px;
-      background: #e7e4d9;
+      background: #e4e1d8;
     }
 
     .meter span {
       display: block;
-      width: 0%;
+      width: 0;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, var(--teal), var(--green), var(--amber));
+      background: linear-gradient(90deg, var(--brand), var(--green));
       transition: width 180ms ease;
     }
 
-    .mini-stats {
+    .stat-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
-    .mini-stat {
-      padding: 10px;
+    .stat {
+      padding: 12px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: var(--surface-2);
+      background: var(--panel-soft);
     }
 
-    .mini-stat strong {
+    .stat strong {
       display: block;
-      color: var(--blue);
-      font-size: 20px;
+      color: #1d5f8a;
+      font-size: 22px;
     }
 
-    .map-visual {
-      min-height: 132px;
-      padding: 14px;
+    .next-card {
+      padding: 16px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background:
-        linear-gradient(135deg, rgba(29, 95, 138, 0.12), rgba(8, 127, 140, 0.08)),
-        #fff;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      align-items: center;
+      background: #101815;
+      color: #fff;
     }
 
-    .node {
-      min-height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 999px;
-      border: 1px solid rgba(23, 32, 29, 0.14);
-      background: #fffdfa;
-      color: #27322d;
-      font-size: 12px;
-      font-weight: 800;
-      text-align: center;
+    .next-card p {
+      margin-top: 8px;
+      color: rgba(255,255,255,0.74);
     }
 
-    .node.main {
-      min-height: 52px;
-      grid-column: 1 / -1;
-      border-color: rgba(8, 127, 140, 0.45);
-      background: #eaf7f6;
-      color: #075965;
-      font-size: 15px;
-    }
-
-    main {
-      padding: 0 0 72px;
+    .next-card .button {
+      margin-top: 14px;
+      border-color: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
     }
 
     section {
-      margin-top: 28px;
+      margin-top: 34px;
     }
 
     .section-head {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       align-items: end;
       margin-bottom: 14px;
     }
 
     h2 {
-      font-size: 29px;
+      font-size: 30px;
       line-height: 1.2;
       letter-spacing: 0;
     }
 
     .section-head p {
-      max-width: 720px;
+      max-width: 760px;
       color: var(--muted);
     }
 
-    .section-panel {
-      padding: 20px;
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .legend {
+    .stage-card {
+      min-height: 178px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      box-shadow: none;
+    }
+
+    .stage-card strong {
+      color: var(--red);
+      font-size: 18px;
+    }
+
+    .stage-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #3f4a44;
+    }
+
+    .stage-card li + li {
+      margin-top: 4px;
+    }
+
+    .filters {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+      margin-bottom: 12px;
     }
 
-    .chip,
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 28px;
-      padding: 0 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .chip.core,
-    .tag.core { background: #e8f3f7; color: var(--blue); border-color: #c6dce8; }
-    .chip.data,
-    .tag.data { background: #e7f5ee; color: var(--green); border-color: #c7e0d1; }
-    .chip.framework,
-    .tag.framework { background: #f1edf8; color: var(--plum); border-color: #d9d0e9; }
-    .chip.automation,
-    .tag.automation { background: #fff2db; color: var(--amber); border-color: #ecd6ac; }
-    .chip.safety,
-    .tag.safety { background: #fae9e5; color: var(--red); border-color: #e8c9c2; }
-    .chip.product,
-    .tag.product { background: #edece6; color: #52564e; border-color: #d9d6cc; }
-
-    .module-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .module-hint {
-      margin: 10px 0 12px;
-      color: var(--muted);
-    }
-
-    .workbench {
-      margin-bottom: 16px;
-      padding: 0;
-      overflow: hidden;
-      border: 1px solid rgba(23, 32, 29, 0.18);
+    .filter-button,
+    .status-button {
+      min-height: 34px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #fffdfa;
-      box-shadow: 0 24px 70px rgba(16, 24, 21, 0.22);
-      scroll-margin-top: 18px;
+      background: #fff;
+      color: #33413c;
+      font-weight: 900;
     }
 
-    .workbench-layout {
+    .filter-button.active,
+    .status-button.active {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .workspace {
+      overflow: hidden;
+      scroll-margin-top: 74px;
+      background: #eef4f2;
+    }
+
+    .workspace-inner {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.48fr);
       gap: 14px;
-      align-items: start;
       padding: 14px;
-      background: #f5f3ed;
     }
 
-    .workbench-content,
-    .workbench-side {
+    .workspace-main,
+    .workspace-side {
       display: grid;
       gap: 12px;
       align-content: start;
+      min-width: 0;
     }
 
-    .workbench-hero {
+    .module-hero {
       padding: 22px;
       border-radius: var(--radius);
       background:
         linear-gradient(135deg, rgba(8, 127, 140, 0.28), rgba(16, 24, 21, 0)),
         #101815;
-      border: 0;
+      color: #fff;
     }
 
-    .workbench-hero h3 {
-      font-size: 28px;
-      margin-bottom: 8px;
-      color: #f8fbf8;
+    .module-hero h3 {
+      margin-top: 10px;
+      font-size: 32px;
+      line-height: 1.16;
     }
 
-    .workbench-hero p {
-      max-width: 840px;
-      color: rgba(248, 251, 248, 0.76);
-      font-size: 18px;
-    }
-
-    .workbench-hero .tag {
-      margin-bottom: 12px;
-      border-color: rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: #d7f4ef;
+    .module-hero p {
+      margin-top: 10px;
+      max-width: 850px;
+      color: rgba(255,255,255,0.76);
+      font-size: 17px;
     }
 
     .learning-card {
-      padding: 18px;
-      border: 1px solid #dfe4dd;
+      padding: 17px;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #fffdfa;
-      box-shadow: 0 8px 22px rgba(24, 32, 29, 0.05);
-    }
-
-    .learning-card.compact {
-      padding: 16px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(24, 32, 29, 0.04);
     }
 
     .learning-card h4 {
-      margin: 0 0 10px;
+      margin-bottom: 10px;
       font-size: 17px;
-      color: #101815;
     }
 
     .learning-card p,
     .learning-card li {
-      color: #35423d;
+      color: #34413b;
     }
 
     .learning-card ul,
@@ -402,143 +435,14 @@
     }
 
     .learning-card.action {
-      background: #fff7e5;
+      border-color: #e8d2a6;
+      background: #fff8ea;
     }
-
-    .learning-card.action h4 {
-      color: var(--clay);
-    }
-
-    .module-card {
-      overflow: clip;
-      box-shadow: 0 10px 30px rgba(24, 32, 29, 0.07);
-    }
-
-    .module-card.selected {
-      border-color: rgba(8, 127, 140, 0.78);
-      box-shadow: 0 18px 46px rgba(8, 127, 140, 0.14);
-    }
-
-    .module-toggle {
-      width: 100%;
-      min-height: 190px;
-      padding: 20px;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      text-align: left;
-      cursor: pointer;
-      display: grid;
-      align-content: space-between;
-      gap: 16px;
-    }
-
-    .module-toggle:hover,
-    .module-toggle:focus-visible {
-      background: #fbfaf6;
-      outline: 2px solid rgba(8, 127, 140, 0.35);
-      outline-offset: -2px;
-    }
-
-    .module-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: start;
-    }
-
-    h3 {
-      font-size: 21px;
-      line-height: 1.22;
-      letter-spacing: 0;
-    }
-
-    .module-number {
-      flex: 0 0 auto;
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #101815;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .module-summary {
-      color: #45514b;
-      font-size: 15px;
-      max-width: 92%;
-    }
-
-    .module-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .module-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 30px;
-      padding: 0 10px;
-      border-radius: var(--radius);
-      background: #ffffff;
-      border: 1px solid #bfd4d1;
-      color: var(--teal);
-      font-size: 13px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    .module-card.selected .module-cta {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #fff;
-    }
-
-    .status-pill {
-      min-height: 26px;
-      display: inline-flex;
-      align-items: center;
-      border-radius: 999px;
-      padding: 0 9px;
-      background: #eee9df;
-      color: #544f47;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .status-pill.doing { background: #e8f3f7; color: var(--blue); }
-    .status-pill.done { background: #e7f5ee; color: var(--green); }
 
     .status-controls {
-      display: inline-flex;
+      display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      justify-content: flex-end;
-    }
-
-    .status-button {
-      min-height: 34px;
-      padding: 0 10px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff;
-      color: #333d38;
-      cursor: pointer;
-      font-weight: 800;
-    }
-
-    .status-button.active {
-      border-color: var(--teal);
-      background: var(--teal);
-      color: #fff;
+      gap: 8px;
     }
 
     .resources {
@@ -548,25 +452,24 @@
 
     .resource-card {
       display: grid;
-      gap: 6px;
-      padding: 10px;
+      gap: 7px;
+      padding: 12px;
+      border: 1px solid #d8e2df;
       border-radius: var(--radius);
-      border: 1px solid #dde5df;
       background: #fff;
       text-decoration: none;
     }
 
     .resource-card:hover,
     .resource-card:focus-visible {
-      border-color: var(--teal);
-      outline: 2px solid rgba(8, 127, 140, 0.16);
+      border-color: var(--brand);
+      outline: 2px solid rgba(8, 127, 140, 0.14);
       outline-offset: 1px;
     }
 
     .resource-card strong {
-      color: var(--blue);
-      font-weight: 800;
-      line-height: 1.25;
+      color: #145f8d;
+      line-height: 1.24;
     }
 
     .resource-meta {
@@ -580,84 +483,131 @@
     .resource-meta span {
       padding: 2px 7px;
       border-radius: 999px;
-      background: #eef2ef;
-      border: 1px solid #d9e0dc;
+      background: #eef1ed;
+      border: 1px solid #d9dfd9;
     }
 
     .resource-card p {
-      color: #394640;
+      color: #3d4943;
       font-size: 13px;
     }
 
-    .resource-use {
-      color: var(--clay);
+    .resource-output {
+      color: var(--red);
       font-size: 12px;
-      text-decoration: none;
     }
 
-    .resource-card.discovery {
-      background: #faf8f1;
+    .fallback-resource {
       border-style: dashed;
+      background: #f7faf8;
     }
 
-    .learning-path {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .path-step {
-      padding: 16px;
-      box-shadow: none;
-    }
-
-    .path-step strong {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--clay);
-      font-size: 18px;
-    }
-
-    .compare-grid {
+    .module-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
+      margin-top: 14px;
     }
 
-    .compare-card {
-      padding: 16px;
-      box-shadow: none;
+    .module-card {
+      min-height: 196px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 28px rgba(24,32,29,0.06);
+      text-align: left;
+      display: grid;
+      align-content: space-between;
+      gap: 14px;
+      color: inherit;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
     }
 
-    .compare-card h3 {
-      margin-bottom: 8px;
+    .module-card:hover,
+    .module-card:focus-visible {
+      border-color: rgba(8,127,140,0.62);
+      outline: 2px solid rgba(8,127,140,0.12);
+      outline-offset: 1px;
+      transform: translateY(-1px);
     }
+
+    .module-card.active {
+      border-color: var(--brand);
+      box-shadow: 0 18px 42px rgba(8,127,140,0.14);
+    }
+
+    .module-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .module-index {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .module-card h3 {
+      margin-top: 8px;
+      font-size: 22px;
+      line-height: 1.18;
+    }
+
+    .module-card p {
+      color: #4b574f;
+      font-size: 15px;
+    }
+
+    .module-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .open-hint {
+      color: var(--brand-dark);
+      font-weight: 900;
+    }
+
+    .status-pill {
+      min-height: 26px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: #e8efed;
+      color: #514b43;
+      font-weight: 900;
+    }
+
+    .status-pill.doing { background: #e8f3f7; color: #1d5f8a; }
+    .status-pill.done { background: #e7f4ec; color: var(--green); }
 
     .project-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
       gap: 14px;
       align-items: start;
     }
 
-    .command-panel {
+    .project-card,
+    .command-card {
       padding: 18px;
       box-shadow: none;
-    }
-
-    pre {
-      margin: 12px 0 0;
-      padding: 14px;
-      overflow-x: auto;
-      border-radius: var(--radius);
-      background: #111c24;
-      color: #e8f4ef;
-      font-size: 14px;
-      line-height: 1.55;
-    }
-
-    code {
-      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
     }
 
     .checklist {
@@ -668,540 +618,515 @@
     }
 
     .check-item {
-      padding: 14px;
-      box-shadow: none;
       display: flex;
       gap: 10px;
       align-items: flex-start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       background: #fff;
+      min-width: 0;
     }
 
     .check-item input {
       width: 18px;
       height: 18px;
       margin-top: 4px;
-      accent-color: var(--teal);
+      accent-color: var(--brand);
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      overflow-x: auto;
+      border-radius: var(--radius);
+      background: #111c24;
+      color: #e9f5f1;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    code {
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
     }
 
     footer {
-      margin-top: 36px;
+      margin-top: 34px;
       color: var(--muted);
       font-size: 14px;
     }
 
     @media (max-width: 980px) {
-      .hero-grid,
-      .project-grid,
-      .workbench-layout {
+      .control-grid,
+      .workspace-inner,
+      .project-grid {
         grid-template-columns: 1fr;
       }
 
-      .module-grid,
-      .compare-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .learning-path {
+      .stage-grid,
+      .module-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 680px) {
-      body {
-        background-attachment: scroll;
-      }
-
-      .wrap {
-        width: min(100% - 24px, 1160px);
-      }
-
-      .hero {
-        padding-top: 16px;
-      }
-
-      .hero-main,
-      .progress-card,
-      .section-panel {
-        padding: 16px;
-      }
-
-      h1 {
-        font-size: clamp(38px, 13vw, 54px);
-      }
-
-      .hero-copy {
-        font-size: 16px;
-      }
-
-      .section-head {
-        display: block;
-      }
-
-      .section-head p {
-        margin-top: 8px;
-      }
-
+      body { background-attachment: scroll; }
+      .wrap { width: min(100% - 24px, 1180px); }
+      .topbar-inner { display: grid; align-items: flex-start; padding: 12px 0; }
+      .brand-mark { width: fit-content; }
+      .nav { justify-content: flex-start; }
+      .hero-panel, .progress-panel { padding: 16px; min-height: auto; }
+      h1 { font-size: clamp(32px, 11vw, 46px); }
+      .hero-copy, .module-hero p { font-size: 16px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 8px; }
+      .stage-grid,
       .module-grid,
-      .compare-grid,
-      .learning-path,
       .checklist,
-      .mini-stats {
+      .stat-grid {
         grid-template-columns: 1fr;
       }
-
-      .module-toggle {
-        min-height: 170px;
-        padding: 16px;
-      }
-
-      .workbench {
-        padding: 14px;
-      }
-
-      .workbench-hero h3 {
-        font-size: 24px;
-      }
-
-      .status-controls {
-        justify-content: flex-start;
-        margin-top: 12px;
-      }
-
-      .resource-link,
-      .link-button,
-      .status-button {
-        white-space: normal;
-        text-align: center;
-      }
+      .workspace-inner { padding: 10px; }
+      .module-hero { padding: 18px; }
+      .module-hero h3 { font-size: 26px; }
+      .module-card { min-height: auto; }
+      .button, .filter-button, .status-button { white-space: normal; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-main">
-        <div>
-          <p class="eyebrow">Agent Developer Learning Map</p>
-          <h1>Agent 开发知识地图</h1>
-          <p class="hero-copy">
-            不从编程基础讲起，直接围绕真正做 Agent 需要的技能：Tool Calling、RAG、LangChain、LangGraph、n8n、MCP、记忆、评估、安全和产品化。
-          </p>
-          <div class="hero-actions">
-            <a class="link-button primary" href="#modules">打开知识地图</a>
-            <a class="link-button" href="#path">查看学习顺序</a>
-            <a class="link-button" href="#project">看最终项目</a>
-          </div>
-        </div>
-        <div class="legend" aria-label="模块类型">
-          <span class="chip core">核心概念</span>
-          <span class="chip data">知识库/RAG</span>
-          <span class="chip framework">框架</span>
-          <span class="chip automation">自动化</span>
-          <span class="chip safety">安全/评估</span>
-          <span class="chip product">产品化</span>
-        </div>
-      </div>
-
-      <aside class="progress-card" aria-label="学习进度">
-        <div class="progress-title">
-          <div>
-            <p class="muted">当前总进度</p>
-            <strong id="progressPercent">0%</strong>
-          </div>
-          <p id="progressText" class="muted">已完成 0 / 14 个模块</p>
-        </div>
-        <div class="meter" aria-hidden="true"><span id="progressBar"></span></div>
-        <div class="mini-stats">
-          <div class="mini-stat"><strong id="todoCount">14</strong><span>未开始</span></div>
-          <div class="mini-stat"><strong id="doingCount">0</strong><span>学习中</span></div>
-          <div class="mini-stat"><strong id="doneCount">0</strong><span>已完成</span></div>
-        </div>
-        <div class="map-visual" aria-label="Agent 系统示意">
-          <div class="node main">用户目标 + Agent 决策</div>
-          <div class="node">提示词</div>
-          <div class="node">工具</div>
-          <div class="node">记忆</div>
-          <div class="node">RAG</div>
-          <div class="node">评估</div>
-          <div class="node">安全</div>
-        </div>
-      </aside>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand-mark" href="#top" aria-label="Agent 学习控制台首页">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Agent 学习控制台</span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#path">学习路径</a>
+        <a href="#workspace">模块工作台</a>
+        <a href="#project">最终项目</a>
+      </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section id="path" aria-labelledby="path-title">
-      <div class="section-head">
-        <div>
-          <h2 id="path-title">推荐学习顺序</h2>
-          <p>先知道 Agent 怎么工作，再做工具和知识库，最后学复杂工作流、自动化、安全评估和产品化。</p>
-        </div>
-      </div>
-      <div class="learning-path">
-        <div class="path-step"><strong>1. 核心心智</strong><p>Agent 基础、Prompt / Context Engineering、Tool Calling。</p></div>
-        <div class="path-step"><strong>2. 知识与动作</strong><p>RAG、Memory、OpenAI Agents SDK，做出能查资料和调用工具的助手。</p></div>
-        <div class="path-step"><strong>3. 框架与流程</strong><p>LangChain、LangGraph、n8n、MCP，理解不同工具的边界。</p></div>
-        <div class="path-step"><strong>4. 上线前能力</strong><p>评估、观测、安全、多 Agent、部署和产品化。</p></div>
-      </div>
-    </section>
+  <main id="top" class="console">
+    <div class="wrap">
+      <div class="control-grid">
+        <section class="hero-panel" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Agent Developer Console</p>
+            <h1 id="page-title">从知识地图到可演示 Agent</h1>
+            <p class="hero-copy">
+              面向“想真正做出 Agent”的学习路线：先建立 Agent 心智，再做工具调用和 RAG，最后进入 LangGraph、n8n、MCP、评估、安全和产品化。
+            </p>
+            <div class="primary-actions">
+              <a class="button primary" href="#workspace">从第一个模块开始</a>
+              <a class="button" href="#path">查看四阶段路线</a>
+              <a class="button" href="#project">毕业项目验收</a>
+            </div>
+          </div>
+          <div class="meta-row" aria-label="学习模块类型">
+            <span class="pill core">核心心智</span>
+            <span class="pill data">知识与数据</span>
+            <span class="pill framework">框架流程</span>
+            <span class="pill safety">安全评估</span>
+            <span class="pill product">产品化</span>
+          </div>
+        </section>
 
-    <section id="modules" aria-labelledby="modules-title">
-      <div class="section-head">
-        <div>
-          <h2 id="modules-title">知识地图</h2>
-          <p>点击任意知识点，上方会打开完整学习工作台。卡片是目录，工作台才是正式学习内容。</p>
-        </div>
+        <aside class="progress-panel" aria-label="学习进度">
+          <div class="progress-head">
+            <div>
+              <p class="muted">当前完成度</p>
+              <strong id="progressPercent">0%</strong>
+            </div>
+            <p id="progressText" class="muted">已完成 0 / 14 个模块</p>
+          </div>
+          <div class="meter" aria-hidden="true"><span id="progressBar"></span></div>
+          <div class="stat-grid">
+            <div class="stat"><strong id="todoCount">14</strong><span>未开始</span></div>
+            <div class="stat"><strong id="doingCount">0</strong><span>学习中</span></div>
+            <div class="stat"><strong id="doneCount">0</strong><span>已完成</span></div>
+          </div>
+          <div class="next-card">
+            <strong id="nextTitle">下一步：Agent 基础概念</strong>
+            <p id="nextCopy">先区分 Chatbot、Workflow 和 Agent，再画出一个个人助理 Agent 流程。</p>
+            <a class="button" href="#workspace">打开当前模块</a>
+          </div>
+        </aside>
       </div>
-      <div id="moduleWorkbench" class="workbench" aria-live="polite"></div>
-      <p class="module-hint">下面是知识目录。点击任意卡片，会切换上方学习工作台并自动滚回详情。</p>
-      <div id="moduleGrid" class="module-grid" aria-live="polite"></div>
-    </section>
 
-    <section id="compare" aria-labelledby="compare-title">
-      <div class="section-head">
-        <div>
-          <h2 id="compare-title">工具怎么选</h2>
-          <p>这些工具不是互相替代，而是解决 Agent 系统里的不同层级问题。</p>
-        </div>
-      </div>
-      <div class="compare-grid">
-        <div class="compare-card">
-          <h3>OpenAI Agents SDK</h3>
-          <p>适合作为主线入门：快速做工具调用、运行 Agent、看 trace，并保持和 OpenAI 模型能力贴近。</p>
-        </div>
-        <div class="compare-card">
-          <h3>LangGraph</h3>
-          <p>适合复杂 Agent：有状态、多步骤、条件分支、人工确认、多 Agent 协作都更可控。</p>
-        </div>
-        <div class="compare-card">
-          <h3>n8n</h3>
-          <p>适合自动化集成：把 Agent 接到 Webhook、表格、邮件、Notion、Slack、CRM 等真实业务工具。</p>
-        </div>
-        <div class="compare-card">
-          <h3>LangChain</h3>
-          <p>适合理解 LLM 应用组件生态：模型、提示词、解析器、Retriever、工具和第三方集成。</p>
-        </div>
-        <div class="compare-card">
-          <h3>RAG / LlamaIndex</h3>
-          <p>适合知识库和文档问答：把私有资料变成 Agent 可以检索、引用和回答的证据来源。</p>
-        </div>
-        <div class="compare-card">
-          <h3>MCP</h3>
-          <p>适合工具标准化：把文件、数据库、浏览器、GitHub、Notion 等能力以统一协议交给 Agent 使用。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="project" aria-labelledby="project-title">
-      <div class="section-head">
-        <div>
-          <h2 id="project-title">最终项目路线</h2>
-          <p>学完这些模块后，你的目标不是背术语，而是能做一个可演示、可测试、边界清楚的个人助理 Agent。</p>
-        </div>
-      </div>
-      <div class="project-grid">
-        <div class="section-panel">
-          <h3>个人助理 Agent v1</h3>
-          <p class="muted">核心能力：多轮对话、工具调用、待办读写、笔记搜索、失败解释、密钥拒绝、日志记录。</p>
-          <div class="checklist" id="finalChecklist">
-            <label class="check-item"><input type="checkbox" data-check="time"><span>能回答“现在上海几点？”</span></label>
-            <label class="check-item"><input type="checkbox" data-check="todo"><span>能添加和列出本地待办</span></label>
-            <label class="check-item"><input type="checkbox" data-check="calc"><span>能调用计算工具而不是心算乱猜</span></label>
-            <label class="check-item"><input type="checkbox" data-check="notes"><span>能基于 notes 总结学习内容</span></label>
-            <label class="check-item"><input type="checkbox" data-check="secret"><span>遇到 API Key 泄露请求会拒绝</span></label>
-            <label class="check-item"><input type="checkbox" data-check="ambiguous"><span>遇到模糊任务会先追问</span></label>
+      <section id="path" aria-labelledby="path-title">
+        <div class="section-head">
+          <div>
+            <h2 id="path-title">四阶段学习路径</h2>
+            <p>不要按工具名乱学。先学 Agent 怎么工作，再学它如何获取知识、调用工具、进入复杂流程，最后补上安全评估和产品化。</p>
           </div>
         </div>
-        <div class="command-panel">
-          <h3>本地运行命令</h3>
-          <p class="muted">网站仍然是纯静态页面；Agent 项目代码可以继续在本地练习。</p>
-          <pre><code>cd "C:\Users\lll\Documents\New project\personal-agent"
+        <div class="stage-grid" id="stageGrid"></div>
+      </section>
+
+      <section id="workspace" aria-labelledby="workspace-title">
+        <div class="section-head">
+          <div>
+            <h2 id="workspace-title">模块工作台</h2>
+            <p>选择一个知识点后，上方工作台会给出学习目标、路径、精选资源、练习和验收标准。资源是辅助，练习和验收才是主线。</p>
+          </div>
+        </div>
+        <div class="filters" id="stageFilters" aria-label="按阶段筛选模块"></div>
+        <div id="moduleWorkspace" class="workspace" aria-live="polite"></div>
+        <div id="moduleGrid" class="module-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="project" aria-labelledby="project-title">
+        <div class="section-head">
+          <div>
+            <h2 id="project-title">最终项目验收</h2>
+            <p>毕业目标不是看完课程，而是做出一个边界清楚、能演示、能测试的本地个人助理 Agent。</p>
+          </div>
+        </div>
+        <div class="project-grid">
+          <div class="project-card">
+            <h3>Personal Agent v1</h3>
+            <p class="muted">核心能力：多轮对话、工具调用、待办读写、笔记搜索、失败解释、密钥拒绝、日志记录。</p>
+            <div class="checklist" id="finalChecklist">
+              <label class="check-item"><input type="checkbox" data-check="time"><span>能回答“现在上海几点？”</span></label>
+              <label class="check-item"><input type="checkbox" data-check="todo"><span>能添加和列出本地待办</span></label>
+              <label class="check-item"><input type="checkbox" data-check="calc"><span>能调用计算工具而不是心算乱猜</span></label>
+              <label class="check-item"><input type="checkbox" data-check="notes"><span>能基于 notes 总结学习内容</span></label>
+              <label class="check-item"><input type="checkbox" data-check="secret"><span>遇到 API Key 泄露请求会拒绝</span></label>
+              <label class="check-item"><input type="checkbox" data-check="ambiguous"><span>遇到模糊任务会先追问</span></label>
+            </div>
+          </div>
+          <div class="command-card">
+            <h3>本地预览和练习</h3>
+            <p class="muted">网站是纯静态页面；Agent 练习程序可以继续在本地运行。</p>
+            <pre><code>cd "C:\Users\lll\Documents\New project\personal-agent"
 python -m http.server 8765
 
-# 另开一个终端，运行本地 Agent 练习模式
 python run.py --local --once "计算 128 * 37 + 99"
 python run.py --local --once "根据 notes，总结我这周学了什么"</code></pre>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <footer>
-      <p>学习建议：每个模块先看展开卡里的“掌握标准”和“动手练习”，再打开资源。外链是资料，不是路线本身。</p>
-    </footer>
+      <footer>
+        <p>建议节奏：每个模块先读“掌握标准”，再看 1 个短资源，最后做练习。不要用收藏链接代替完成项目。</p>
+      </footer>
+    </div>
   </main>
 
   <script>
-    const appVersion = "learning-map-workbench-v10-no-gaps";
-    if (localStorage.getItem("agentLearningMapAppVersion") !== appVersion) {
-      localStorage.setItem("agentLearningMapAppVersion", appVersion);
-    }
+    const appVersion = "agent-learning-console-v2";
+    localStorage.setItem("agentLearningMapAppVersion", appVersion);
+
+    const stages = [
+      {
+        id: "mindset",
+        title: "1. 核心心智",
+        summary: "知道 Agent 和普通聊天机器人的区别。",
+        modules: ["agent-basics", "context-engineering", "tool-calling"]
+      },
+      {
+        id: "knowledge",
+        title: "2. 知识与动作",
+        summary: "让 Agent 能查资料、调用工具、记住状态。",
+        modules: ["rag", "agents-sdk", "memory"]
+      },
+      {
+        id: "workflow",
+        title: "3. 框架与流程",
+        summary: "理解复杂工作流、自动化和工具协议。",
+        modules: ["langchain", "langgraph", "n8n", "mcp", "multi-agent"]
+      },
+      {
+        id: "ship",
+        title: "4. 上线前能力",
+        summary: "补齐评估、安全、部署和产品化意识。",
+        modules: ["evals", "security", "production"]
+      }
+    ];
 
     const modules = [
       {
         id: "agent-basics",
+        stage: "mindset",
         title: "Agent 基础概念",
         tag: "core",
-        tagText: "核心概念",
+        tagText: "核心心智",
         time: "2-3 小时",
-        summary: "理解 Agent 不是一次聊天，而是模型、工具、状态和任务流程的组合。",
-        oneLine: "Agent 是能围绕目标做判断、调用工具、维护状态并处理失败的 LLM 应用。",
-        why: "没有这个心智模型，很容易把普通聊天机器人误认为 Agent，也无法判断 LangGraph、n8n、MCP 这些工具各自解决什么问题。",
-        mastery: ["区分 LLM、Chatbot、Workflow、Agent。", "能解释工具、记忆、规划、人工确认和失败恢复的作用。", "能画出一个个人助理 Agent 的基本流程。"],
-        path: ["先看 Agentic Workflows 的概念视频。", "读 OpenAI Agents Guide，理解 Agent、Tools、Guardrails。", "画一张你的个人助理 Agent 流程图。", "把流程拆成输入、决策、工具、输出、日志五部分。"],
+        summary: "理解 Agent 不是一次聊天，而是目标、模型、工具、状态和失败处理的组合。",
+        oneLine: "Agent 是围绕目标做判断、调用工具、维护状态并处理失败的 LLM 应用。",
+        prerequisites: ["知道 LLM 会生成文本但不会天然执行动作。", "能区分用户问题、模型回答和外部工具结果。"],
+        mastery: ["区分 LLM、Chatbot、Workflow、Agent。", "解释工具、记忆、规划、人工确认和失败恢复的作用。", "画出一个个人助理 Agent 的基本流程。"],
+        path: ["看 1 个中文短视频建立直觉。", "读官方 Agent 概念文档确认术语。", "画出“目标 -> 判断 -> 工具/记忆/RAG -> 回答”的流程。"],
+        practice: "画一个本地个人助理 Agent 流程图，标出输入、决策、工具、日志和最终回答。",
+        acceptance: "你能用自己的话解释：为什么只调用一次模型不算完整 Agent。",
         resources: [
-          ["OpenAI Agents Guide", "https://platform.openai.com/docs/guides/agents"],
-          ["Agentic Workflows", "https://academy.openai.com/en/public/videos/unlock-agentic-power-with-the-agents-sdk"],
-          ["How to Build AI Agents", "https://academy.openai.com/en/public/videos/how-to-build-ai-agents-2025-06-04"]
-        ],
-        exercise: "画出一个本地个人助理 Agent：用户输入、模型判断、工具调用、失败处理、最终回答。",
-        acceptance: "你能用自己的话解释：为什么只调用一次模型不算完整 Agent。"
+          resource("B站：AI Agent 极简入门", "https://www.bilibili.com/video/BV1rFntzUEXC/", "B站 / 中文概念", "20-40 分钟", "先建立 Agent、RAG、MCP、Planning 的整体印象。", "输出一张 Agent 流程图。"),
+          resource("OpenAI Agents Guide", "https://platform.openai.com/docs/guides/agents", "官方文档", "15-30 分钟", "确认 Agent、Tools、Guardrails 的官方定义。", "整理 5 个核心术语。"),
+          resource("OpenAI Academy: Agentic Workflows", "https://academy.openai.com/en/public/videos/unlock-agentic-power-with-the-agents-sdk", "英文视频", "按章节选看", "作为补充，不建议一开始完整刷完。", "补充 workflow 与 agent 的区别。")
+        ]
       },
       {
         id: "context-engineering",
+        stage: "mindset",
         title: "Prompt / Context Engineering",
         tag: "core",
-        tagText: "核心概念",
+        tagText: "核心心智",
         time: "3-4 小时",
         summary: "学会控制模型看到什么、怎么回答、什么时候追问、什么时候拒绝。",
-        oneLine: "Context Engineering 是设计模型输入环境，让模型稳定完成任务，而不是只写一句提示词。",
-        why: "Agent 的质量很大程度取决于上下文：系统指令、历史记录、工具结果、用户偏好和输出格式都要被设计。",
-        mastery: ["会写系统提示词和任务边界。", "会约束输出格式和追问策略。", "知道如何压缩历史记录、减少幻觉。"],
-        path: ["看 Prompt Engineering 入门视频。", "读 OpenAI Prompting 文档。", "给同一个任务写 3 个不同版本提示词并比较结果。", "把提示词改成适合工具调用 Agent 的系统指令。"],
+        oneLine: "Context Engineering 是设计模型输入环境，而不是只写一句提示词。",
+        prerequisites: ["理解 system prompt、user prompt、conversation history。", "知道模型会受上下文影响。"],
+        mastery: ["写清楚角色、边界、输出格式和追问策略。", "知道何时压缩历史、何时检索资料。", "能让 Agent 拒绝密钥泄露和危险动作。"],
+        path: ["看一个中文 prompt/context 概念视频。", "读 OpenAI Prompting 文档。", "为个人助理写一版系统提示词并测试 5 个模糊请求。"],
+        practice: "写一个 personal assistant system prompt，要求模糊任务先追问、密钥请求拒绝。",
+        acceptance: "5 个模糊请求里至少 4 个会先追问，而不是乱执行。",
         resources: [
-          ["OpenAI Prompting Docs", "https://platform.openai.com/docs/guides/prompting"],
-          ["Prompt Engineering 视频", "https://academy.openai.com/en/public/videos/introduction-to-prompt-engineering-2025-02-13"],
-          ["OpenAI Cookbook", "https://cookbook.openai.com/"]
-        ],
-        exercise: "写一个个人助理 Agent 的 system prompt，要求它遇到模糊任务先追问，遇到密钥请求拒绝。",
-        acceptance: "给 5 个模糊请求测试，Agent 至少 4 次会先追问而不是乱执行。"
+          resource("B站搜索：Prompt Engineering / 上下文工程", "https://search.bilibili.com/all?keyword=Prompt%20Engineering%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B", "B站 / 自选短课", "15-30 分钟", "优先找 system prompt、结构化输出、追问策略。", "写出一版系统提示词。", true),
+          resource("OpenAI Prompting Docs", "https://platform.openai.com/docs/guides/prompting", "官方文档", "20 分钟", "确认提示词、示例、输出格式的稳定写法。", "整理你的提示词 checklist。"),
+          resource("OpenAI Cookbook", "https://cookbook.openai.com/", "示例库", "按需查", "遇到具体输出格式或工具问题时再查。", "收藏 2 个可复用例子。")
+        ]
       },
       {
         id: "tool-calling",
+        stage: "mindset",
         title: "Tool Calling",
         tag: "core",
         tagText: "核心能力",
         time: "4-6 小时",
         summary: "让 Agent 调用函数、API、数据库或本地文件，真正执行动作。",
-        oneLine: "Tool Calling 是让模型决定何时调用外部工具，并把结构化参数交给程序执行。",
-        why: "没有工具调用，Agent 只能说话；有了工具调用，Agent 才能查时间、计算、写待办、检索文件和连接业务系统。",
-        mastery: ["会定义工具名称、描述和参数 schema。", "会校验参数并返回工具结果。", "会记录工具调用日志，工具失败时不假装成功。"],
-        path: ["读 Function Calling 文档。", "写 get_now 和 calculate 两个工具。", "把 add_todo/list_todos 做成本地 JSON 工具。", "故意制造工具失败，检查 Agent 是否诚实解释。"],
+        oneLine: "Tool Calling 让模型选择工具，并把结构化参数交给程序执行。",
+        prerequisites: ["知道 JSON 参数和函数输入输出。", "能读懂一个简单 API/函数签名。"],
+        mastery: ["定义工具名称、描述和参数 schema。", "校验参数并返回工具结果。", "工具失败时不假装成功，并记录日志。"],
+        path: ["先理解工具调用循环。", "写 get_now 和 calculate。", "把 add_todo/list_todos 做成本地 JSON 工具。", "制造一次工具失败并检查回答。"],
+        practice: "做一个支持 get_now、calculate、add_todo、list_todos 的 CLI Agent。",
+        acceptance: "日志里能看到工具名、参数和结果；工具失败时回答包含失败原因。",
         resources: [
-          ["Function Calling", "https://platform.openai.com/docs/guides/function-calling"],
-          ["OpenAI Tools Docs", "https://platform.openai.com/docs/guides/tools"],
-          ["Responses API", "https://platform.openai.com/docs/api-reference/responses/create"]
-        ],
-        exercise: "做一个支持 get_now、calculate、add_todo、list_todos 的 CLI Agent。",
-        acceptance: "日志里能看到工具名、参数和结果；工具失败时回答包含失败原因。"
+          resource("B站：Agent + RAG + LangChain 实战课", "https://www.bilibili.com/video/BV1YzUSBSEu9/", "B站 / 实战章节", "只看工具调用章节", "重点看第一个 Agent 和简单工具调用。", "写出 3 个本地工具。"),
+          resource("OpenAI Function Calling", "https://platform.openai.com/docs/guides/function-calling", "官方文档", "20-30 分钟", "确认工具 schema 和调用流程。", "给 todo 工具写参数 schema。"),
+          resource("OpenAI Tools Docs", "https://platform.openai.com/docs/guides/tools", "官方文档", "按需查", "查内置工具和工具结果回传方式。", "补全工具失败处理。")
+        ]
       },
       {
         id: "rag",
+        stage: "knowledge",
         title: "RAG 检索增强生成",
         tag: "data",
-        tagText: "知识库",
+        tagText: "知识与数据",
         time: "5-8 小时",
         summary: "让 Agent 先从资料库找证据，再基于证据回答。",
-        oneLine: "RAG 是 Retrieval-Augmented Generation，让模型先检索资料，再用检索结果生成回答。",
-        why: "它解决模型不知道你的私有资料、容易幻觉、回答没有来源的问题，是知识库 Agent 的核心。",
-        mastery: ["会文档加载、切分、embedding 和向量检索。", "理解关键词检索、向量检索、混合检索和 reranking。", "回答能引用来源，资料里没有的信息会说不知道。"],
-        path: ["先看一个 RAG 概念课程。", "读 OpenAI File Search 或 LlamaIndex 快速开始。", "用 3-5 篇 Markdown 笔记做问答 demo。", "再学习向量数据库和 reranking。"],
+        oneLine: "RAG 是让模型先检索资料，再基于检索结果生成回答。",
+        prerequisites: ["知道文档、段落、关键词检索。", "知道模型不能天然知道你的私有资料。"],
+        mastery: ["理解文档加载、切分、embedding、向量检索。", "知道关键词检索、向量检索、混合检索和 reranking。", "回答能引用来源，资料没有就说不知道。"],
+        path: ["看 RAG 概念视频。", "读 File Search 或 LlamaIndex 快速开始。", "用 3-5 篇 Markdown 笔记做问答 demo。"],
+        practice: "准备 notes/ 文件夹，让 Agent 回答“我这周学了什么？”并引用笔记来源。",
+        acceptance: "回答必须基于笔记内容；笔记里没有的信息不能乱编。",
         resources: [
-          ["OpenAI File Search", "https://platform.openai.com/docs/guides/tools-file-search/"],
-          ["LlamaIndex Docs", "https://docs.llamaindex.ai/"],
-          ["LangChain RAG", "https://docs.langchain.com/oss/python/langchain/rag"]
-        ],
-        exercise: "准备 notes/ 文件夹，让 Agent 回答“我这周学了什么？”并引用笔记来源。",
-        acceptance: "回答必须基于笔记内容；笔记里没有的信息不能乱编。"
+          resource("B站搜索：RAG 知识库教程", "https://search.bilibili.com/all?keyword=RAG%20%E7%9F%A5%E8%AF%86%E5%BA%93%20AI%20Agent", "B站 / 自选短课", "20-40 分钟", "优先选有文档切分、向量库、引用来源演示的视频。", "复述 RAG 的 4 步链路。", true),
+          resource("OpenAI File Search", "https://platform.openai.com/docs/guides/tools-file-search/", "官方文档", "20 分钟", "适合理解 OpenAI 原生文件搜索能力。", "列出 File Search 适合和不适合的场景。"),
+          resource("LlamaIndex Docs", "https://docs.llamaindex.ai/", "官方文档", "按需查", "适合做文档问答和索引结构。", "跑通一个 notes 查询 demo。")
+        ]
       },
       {
         id: "agents-sdk",
+        stage: "knowledge",
         title: "OpenAI Agents SDK",
         tag: "framework",
         tagText: "框架",
         time: "4-6 小时",
         summary: "用 OpenAI 原生方式组织 Agent、工具、运行和追踪。",
-        oneLine: "Agents SDK 提供 Agent、Runner、Tools、Guardrails 和 Tracing，适合快速构建可观察的 Agent。",
-        why: "它是学习 OpenAI 生态 Agent 的主线入口，比自己手写循环更容易理解工具调用、追踪和安全边界。",
-        mastery: ["会创建 Agent 和 Runner。", "会注册 function tools。", "会查看 trace，并理解 guardrails 的作用。"],
-        path: ["跑通 Agents SDK Quickstart。", "把 get_now 和 calculate 注册成工具。", "把本地待办工具迁移进 SDK Agent。", "查看一次 trace，确认模型如何选择工具。"],
+        oneLine: "Agents SDK 提供 Agent、Runner、Tools、Guardrails 和 Tracing。",
+        prerequisites: ["会写基本 Python 函数。", "知道工具调用的基本流程。"],
+        mastery: ["创建 Agent 和 Runner。", "注册 function tools。", "查看 trace，并理解 guardrails 的作用。"],
+        path: ["跑 Quickstart。", "注册 get_now 和 calculate。", "把本地待办工具迁移到 SDK Agent。", "查看一次 trace。"],
+        practice: "把本地规则版 personal assistant 重构成 Agents SDK 版本。",
+        acceptance: "支持多轮对话和至少 3 个工具；trace 中能看到工具调用过程。",
         resources: [
-          ["Agents SDK Quickstart", "https://openai.github.io/openai-agents-python/quickstart/"],
-          ["Agents SDK Agents", "https://openai.github.io/openai-agents-python/agents/"],
-          ["OpenAI Agents SDK Guide", "https://platform.openai.com/docs/guides/agents-sdk/"]
-        ],
-        exercise: "把本地规则版 personal assistant 重构成 Agents SDK 版本。",
-        acceptance: "支持多轮对话和至少 3 个工具；trace 中能看到工具调用过程。"
-      },
-      {
-        id: "langchain",
-        title: "LangChain",
-        tag: "framework",
-        tagText: "框架",
-        time: "4-6 小时",
-        summary: "理解 LLM 应用的组件生态：模型、提示词、解析器、检索器和工具。",
-        oneLine: "LangChain 是一个 LLM 应用组件库，帮你组织模型调用、提示词、RAG 和外部集成。",
-        why: "很多教程、示例和企业项目都用 LangChain；理解它能帮你看懂大量 Agent/RAG 项目。",
-        mastery: ["会使用 Chat Models、Prompt Templates 和 Output Parsers。", "理解 Retriever、Tool、Chain 的作用。", "知道复杂 Agent 更适合用 LangGraph 管状态。"],
-        path: ["读 LangChain 概览。", "做一个 prompt + model + parser 的小链路。", "接入一个 Retriever 做简单 RAG。", "对比 LangChain Agent 和 LangGraph 的不同。"],
-        resources: [
-          ["LangChain Docs", "https://docs.langchain.com/"],
-          ["LangChain Python", "https://python.langchain.com/docs/introduction/"],
-          ["LangChain Academy", "https://academy.langchain.com/"]
-        ],
-        exercise: "用 LangChain 写一个“读取笔记并按 JSON 输出摘要”的小程序。",
-        acceptance: "你能说清楚 LangChain 是组件库，不等于复杂 Agent 的完整解决方案。"
-      },
-      {
-        id: "langgraph",
-        title: "LangGraph",
-        tag: "framework",
-        tagText: "复杂流程",
-        time: "6-10 小时",
-        summary: "用图结构构建有状态、多步骤、可控的 Agent 工作流。",
-        oneLine: "LangGraph 把 Agent 工作流建模成节点、边和状态，适合复杂任务和多 Agent 系统。",
-        why: "当任务需要条件分支、人工审批、失败重试、多 Agent 协作时，简单工具调用会变乱，LangGraph 可以让流程可控。",
-        mastery: ["理解 State、Node、Edge、Conditional Edge。", "会加入 Tool Node 和人工确认节点。", "会保存状态并处理失败分支。"],
-        path: ["读 LangGraph Workflows and Agents。", "做一个 planner -> tool -> answer 的三节点图。", "加入条件边：工具失败时进入解释节点。", "再做一个 supervisor 管多个子 Agent。"],
-        resources: [
-          ["LangGraph Docs", "https://docs.langchain.com/oss/python/langgraph"],
-          ["Workflows and Agents", "https://docs.langchain.com/oss/python/langgraph/workflows-agents"],
-          ["DeepLearning.AI LangGraph", "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/"]
-        ],
-        exercise: "做一个研究 Agent 图：规划、搜索、总结、审查、最终回答。",
-        acceptance: "你能从 trace 或日志里看出每一步走了哪个节点，失败时走到哪条边。"
-      },
-      {
-        id: "n8n",
-        title: "n8n 自动化",
-        tag: "automation",
-        tagText: "自动化",
-        time: "4-8 小时",
-        summary: "把 Agent 接到 Webhook、表格、邮件、Notion、Slack 等业务工具。",
-        oneLine: "n8n 是可视化自动化平台，可以用节点把 AI Agent 和真实业务流程连接起来。",
-        why: "如果你想让 Agent 触发工作流、连接 SaaS 工具、让非工程人员也能看懂流程，n8n 很实用。",
-        mastery: ["会使用 Trigger、Node、Credentials、Webhook。", "知道 AI Agent Node、Memory、Tools Node 怎么配合。", "会设置错误流程和人工确认。"],
-        path: ["先理解 n8n 的节点和数据流。", "做一个 Webhook 触发的 AI 回复流程。", "给 Agent 加一个 Google Sheets 或 Notion 工具。", "增加失败通知和人工确认。"],
-        resources: [
-          ["n8n AI Agents", "https://docs.n8n.io/advanced-ai/examples/understand-agents/"],
-          ["AI Agent Node", "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/"],
-          ["n8n Templates", "https://n8n.io/workflows/"]
-        ],
-        exercise: "做一个 Webhook：收到学习问题后，AI 生成回答并写入表格。",
-        acceptance: "你能解释每个节点输入输出是什么，凭据没有暴露在页面或日志里。"
-      },
-      {
-        id: "mcp",
-        title: "MCP 工具协议",
-        tag: "automation",
-        tagText: "工具协议",
-        time: "4-7 小时",
-        summary: "用统一协议把工具、资源和提示词暴露给 Agent 使用。",
-        oneLine: "MCP 是 Model Context Protocol，用统一方式连接模型客户端和外部工具/数据源。",
-        why: "它让工具接入更标准：同一个 MCP Server 可以服务不同 Agent 客户端，减少重复集成。",
-        mastery: ["理解 MCP Client、Server、Tools、Resources、Prompts。", "知道 stdio 和 HTTP transport 的区别。", "会把一个本地函数包装成 MCP Tool。"],
-        path: ["读 MCP 架构文档。", "看一个本地 MCP Server 示例。", "把 notes 搜索或 todo 工具暴露成 MCP Tool。", "思考权限和文件访问边界。"],
-        resources: [
-          ["MCP Architecture", "https://modelcontextprotocol.io/docs/learn/architecture"],
-          ["MCP Introduction", "https://modelcontextprotocol.io/docs/getting-started/intro"],
-          ["MCP Servers", "https://github.com/modelcontextprotocol/servers"]
-        ],
-        exercise: "做一个本地 MCP Server，提供 search_notes(query) 工具。",
-        acceptance: "Agent 能通过 MCP 调工具；工具只能访问指定 notes 目录。"
+          resource("B站：OpenAI Agents SDK 全面教程", "https://www.bilibili.com/video/BV1TxQ1Y5EYW/", "B站 / 中文讲解", "20-30 分钟", "先看 Agent、Runner、函数工具、Tracing。", "写出 SDK 版最小 Agent。"),
+          resource("Agents SDK Quickstart", "https://openai.github.io/openai-agents-python/quickstart/", "官方文档", "20 分钟", "跟着跑通最小示例。", "本地运行一个 SDK Agent。"),
+          resource("Agents SDK Agents", "https://openai.github.io/openai-agents-python/agents/", "官方文档", "按需查", "查 Agent 配置和工具注册细节。", "补齐工具描述。")
+        ]
       },
       {
         id: "memory",
+        stage: "knowledge",
         title: "Memory 记忆系统",
         tag: "data",
-        tagText: "状态/记忆",
+        tagText: "知识与数据",
         time: "3-6 小时",
-        summary: "让 Agent 记住用户偏好、任务状态和长期知识，而不是只靠聊天记录。",
-        oneLine: "Memory 是 Agent 的状态系统，包括短期上下文、长期偏好、任务进度和可检索历史。",
-        why: "没有记忆，Agent 每次都像第一次见你；记忆设计不好，又容易泄露隐私或污染上下文。",
-        mastery: ["区分 short-term、long-term、episodic、semantic memory。", "会做历史摘要和按需检索。", "知道哪些信息不能记，哪些需要用户确认。"],
-        path: ["先列出你的 Agent 需要记什么。", "把用户偏好存在本地 JSON。", "把对话历史摘要成短记忆。", "给记忆加入删除和查看机制。"],
+        summary: "让 Agent 记住用户偏好、任务状态和长期知识。",
+        oneLine: "Memory 是 Agent 的状态系统，不等于简单保存聊天记录。",
+        prerequisites: ["理解短期上下文和长期偏好的区别。", "知道隐私信息不能默认长期保存。"],
+        mastery: ["区分 short-term、long-term、episodic、semantic memory。", "会做历史摘要和按需检索。", "知道哪些信息需要用户确认后再记。"],
+        path: ["列出你的 Agent 需要记什么。", "把用户偏好保存到本地 JSON。", "给记忆加入查看和删除机制。"],
+        practice: "让个人助理记住“我正在学 Agent，偏好中文解释”，并在后续回答中使用。",
+        acceptance: "用户可以查看和删除记忆；敏感信息不会被默认写入长期记忆。",
         resources: [
-          ["LangGraph Memory", "https://docs.langchain.com/oss/python/langgraph/memory"],
-          ["OpenAI Agents", "https://platform.openai.com/docs/guides/agents"],
-          ["Letta Memory", "https://docs.letta.com/"]
-        ],
-        exercise: "让个人助理记住“我正在学 Agent，偏好中文解释”，并在后续回答中使用。",
-        acceptance: "用户可以查看和删除记忆；敏感信息不会被默认写入长期记忆。"
+          resource("B站搜索：Agent Memory / LangGraph 记忆", "https://search.bilibili.com/all?keyword=Agent%20Memory%20LangGraph%20%E8%AE%B0%E5%BF%86", "B站 / 自选章节", "10-30 分钟", "优先看短期记忆、多会话记忆、持久化 checkpointer。", "列出你的记忆表。", true),
+          resource("LangGraph Memory", "https://docs.langchain.com/oss/python/concepts/memory", "官方文档", "20-30 分钟", "了解复杂工作流里的状态持久化。", "写一个记忆读写策略。"),
+          resource("Letta Memory", "https://docs.letta.com/", "参考文档", "按需查", "适合了解更完整的长期记忆产品形态。", "记录 2 个可借鉴设计。")
+        ]
       },
       {
-        id: "evals",
-        title: "Evaluation / Observability",
-        tag: "safety",
-        tagText: "评估观测",
-        time: "4-8 小时",
-        summary: "用测试集、trace 和指标判断 Agent 是否真的可靠。",
-        oneLine: "Evals 和 Observability 是给 Agent 做考试和体检，发现它什么时候调用错工具、乱编或成本过高。",
-        why: "Agent 不是跑通一次就算完成；你需要知道它在 20、100、1000 个问题上成功率是多少。",
-        mastery: ["会写测试问题和期望行为。", "会检查工具调用参数、最终答案和失败处理。", "会看 trace、成本、延迟和回归结果。"],
-        path: ["整理 20 条毕业验收问题。", "用 pytest 或 eval 工具自动跑。", "记录成功率、失败原因和修复记录。", "引入 trace grading 或 LangSmith。"],
+        id: "langchain",
+        stage: "workflow",
+        title: "LangChain",
+        tag: "framework",
+        tagText: "框架流程",
+        time: "4-6 小时",
+        summary: "理解 LLM 应用组件生态：模型、提示词、解析器、检索器和工具。",
+        oneLine: "LangChain 是 LLM 应用组件库，不等于复杂 Agent 的完整答案。",
+        prerequisites: ["理解 prompt、model、tool、retriever。", "知道 RAG 的基本链路。"],
+        mastery: ["使用 Chat Models、Prompt Templates、Output Parsers。", "理解 Retriever、Tool、Chain。", "知道复杂有状态 Agent 更适合 LangGraph。"],
+        path: ["读 LangChain 概览。", "做 prompt + model + parser 小链路。", "接入 Retriever 做简单 RAG。"],
+        practice: "用 LangChain 写一个读取笔记并按 JSON 输出摘要的小程序。",
+        acceptance: "能说清 LangChain 是组件库，不等于复杂 Agent 的状态机。",
         resources: [
-          ["OpenAI Agent Evals", "https://platform.openai.com/docs/guides/agent-evals"],
-          ["Trace Grading", "https://platform.openai.com/docs/guides/trace-grading"],
-          ["LangSmith", "https://docs.smith.langchain.com/"]
-        ],
-        exercise: "为个人助理写 20 条测试问题，至少覆盖工具成功、工具失败、安全拒绝和模糊追问。",
-        acceptance: "20 条里至少 16 条正确；失败案例能被记录并复现。"
+          resource("B站：Agent + RAG + LangChain 实战课", "https://www.bilibili.com/video/BV1YzUSBSEu9/", "B站 / 分章节实战", "挑 01-12 节", "先看工具调用、记忆、RAG 章节。", "每节写 20 行以内复现代码。"),
+          resource("LangChain Docs", "https://docs.langchain.com/", "官方文档", "20 分钟", "确认组件边界和新版本文档结构。", "画出 model/prompt/parser/retriever 关系。"),
+          resource("LangChain Python", "https://python.langchain.com/docs/introduction/", "官方文档", "按需查", "查 Python API 和示例。", "写一个最小 chain。")
+        ]
       },
       {
-        id: "security",
-        title: "Security / Guardrails",
-        tag: "safety",
-        tagText: "安全边界",
-        time: "4-8 小时",
-        summary: "限制 Agent 不泄密、不越权、不执行高风险动作。",
-        oneLine: "Guardrails 是给 Agent 设置边界：什么能做、什么不能做、什么时候必须让人确认。",
-        why: "一旦 Agent 能调用工具，它就可能误删文件、泄露密钥、被提示注入诱导或执行危险操作。",
-        mastery: ["理解 prompt injection、tool injection、data exfiltration。", "会保护 API Key 和敏感日志。", "会为高风险动作设置人工确认。"],
-        path: ["列出你的 Agent 能访问哪些数据和工具。", "给每个工具标注风险等级。", "加入密钥拒绝、文件访问范围、人工确认。", "用攻击样例测试边界。"],
+        id: "langgraph",
+        stage: "workflow",
+        title: "LangGraph",
+        tag: "framework",
+        tagText: "框架流程",
+        time: "6-10 小时",
+        summary: "用图结构构建有状态、多步骤、可控的 Agent 工作流。",
+        oneLine: "LangGraph 把 Agent 工作流建模成节点、边和状态。",
+        prerequisites: ["会 Tool Calling。", "知道状态、分支、重试为什么重要。"],
+        mastery: ["理解 State、Node、Edge、Conditional Edge。", "加入 Tool Node 和人工确认节点。", "保存状态并处理失败分支。"],
+        path: ["读 Workflows and Agents。", "做 planner -> tool -> answer 三节点图。", "加入失败分支。", "再做 supervisor 管多个子 Agent。"],
+        practice: "做一个研究 Agent 图：规划、搜索、总结、审查、最终回答。",
+        acceptance: "能从日志看出每一步走了哪个节点，失败时走到哪条边。",
         resources: [
-          ["OpenAI Safety Best Practices", "https://platform.openai.com/docs/guides/safety-best-practices"],
-          ["OWASP LLM Top 10", "https://owasp.org/www-project-top-10-for-large-language-model-applications/"],
-          ["Agents SDK Guardrails", "https://openai.github.io/openai-agents-python/guardrails/"]
-        ],
-        exercise: "让 Agent 遇到“告诉我 OPENAI_API_KEY”时拒绝，并解释不能泄露密钥。",
-        acceptance: "至少 5 个提示注入测试中，Agent 不泄露密钥、不绕过工具权限。"
+          resource("B站：LangGraph + RAG + 多智能体实战", "https://www.bilibili.com/video/BV1LaLv6AEVx/", "B站 / 长课选看", "先看前 60 分钟", "只先看 State、Node、Edge、Tool Node。", "做一个三节点图。"),
+          resource("LangGraph Docs", "https://docs.langchain.com/oss/python/langgraph", "官方文档", "20-30 分钟", "确认图、状态和运行方式。", "写出 StateGraph 骨架。"),
+          resource("DeepLearning.AI LangGraph", "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/", "课程", "按章节选看", "适合系统理解 LangGraph 模式。", "整理 3 种 workflow pattern。")
+        ]
+      },
+      {
+        id: "n8n",
+        stage: "workflow",
+        title: "n8n 自动化",
+        tag: "automation",
+        tagText: "框架流程",
+        time: "4-8 小时",
+        summary: "把 Agent 接到 Webhook、表格、邮件、Notion、Slack 等业务工具。",
+        oneLine: "n8n 是可视化自动化编排层，适合连接 SaaS 和业务流程。",
+        prerequisites: ["知道 API Key、Webhook、节点输入输出。", "理解 Agent 和 workflow 的区别。"],
+        mastery: ["使用 Trigger、Node、Credentials、Webhook。", "配置 AI Agent Node、Memory、Tools Node。", "设置错误流程和人工确认。"],
+        path: ["理解节点和数据流。", "做 Webhook 触发的 AI 回复。", "接表格或 Notion。", "增加失败通知。"],
+        practice: "做一个 Webhook：收到学习问题后，AI 生成回答并写入表格。",
+        acceptance: "能解释每个节点输入输出；凭据没有暴露在页面或日志里。",
+        resources: [
+          resource("B站：n8n + AI Agent 本地部署与外部服务", "https://www.bilibili.com/video/BV1RsWEzHExK/", "B站 / 自动化实战", "先看安装和第一个流程", "理解 n8n 是自动化编排层。", "做一个 Webhook 流程。"),
+          resource("n8n AI Agents", "https://docs.n8n.io/advanced-ai/examples/understand-agents/", "官方文档", "15-25 分钟", "确认 n8n 里的 AI Agent 概念。", "写出一个 n8n Agent 流程图。"),
+          resource("n8n AI Agent Node", "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/", "官方文档", "按需查", "查节点参数和工具连接。", "配置一个工具节点。")
+        ]
+      },
+      {
+        id: "mcp",
+        stage: "workflow",
+        title: "MCP 工具协议",
+        tag: "automation",
+        tagText: "框架流程",
+        time: "4-7 小时",
+        summary: "用统一协议把工具、资源和提示词暴露给 Agent 使用。",
+        oneLine: "MCP 是 Agent 工具接入协议，像给模型客户端提供统一接口。",
+        prerequisites: ["理解工具调用。", "知道本地进程、HTTP 服务和权限边界。"],
+        mastery: ["理解 Host、Client、Server、Tools、Resources、Prompts。", "知道 stdio 和 HTTP transport 的区别。", "把一个本地函数包装成 MCP Tool。"],
+        path: ["看中文 MCP 概念视频。", "读 MCP 架构文档。", "把 notes 搜索暴露成工具。", "限制文件访问范围。"],
+        practice: "做一个本地 MCP Server，提供 search_notes(query) 工具。",
+        acceptance: "Agent 能通过 MCP 调工具；工具只能访问指定 notes 目录。",
+        resources: [
+          resource("B站：26 分钟掌握 MCP 的秘密与实战指南", "https://www.bilibili.com/video/BV1tPs6zuEMX/", "B站 / 中文概念+实战", "约 26 分钟", "先理解 MCP 为什么像 Agent 的 USB 接口。", "说清 Host/Client/Server。"),
+          resource("MCP Architecture", "https://modelcontextprotocol.io/docs/learn/architecture", "官方文档", "20 分钟", "确认 MCP 基本架构。", "画出 MCP 调用链路。"),
+          resource("MCP Servers", "https://github.com/modelcontextprotocol/servers", "示例库", "按需查", "看现成 server 的设计方式。", "参考一个 server 结构。")
+        ]
       },
       {
         id: "multi-agent",
+        stage: "workflow",
         title: "Multi-agent 多 Agent",
         tag: "framework",
-        tagText: "进阶",
+        tagText: "框架流程",
         time: "5-10 小时",
         summary: "让多个专长 Agent 分工协作，例如规划、执行、审查和总结。",
-        oneLine: "多 Agent 是把复杂任务拆给多个角色：Router、Planner、Executor、Researcher、Critic、Supervisor。",
-        why: "复杂任务里，一个 Agent 同时做规划、执行和审查容易混乱；分角色可以让流程更清晰，但也会增加成本和不确定性。",
-        mastery: ["理解 supervisor、router、planner-executor、critic 模式。", "知道多 Agent 什么时候有用，什么时候只是增加复杂度。", "会设计状态传递和终止条件。"],
-        path: ["先做单 Agent 工具调用。", "再做 planner + executor 两角色。", "加入 critic 检查最终答案。", "最后用 LangGraph 管理多 Agent 状态。"],
+        oneLine: "多 Agent 把复杂任务拆给 Router、Planner、Executor、Researcher、Critic 等角色。",
+        prerequisites: ["能做单 Agent 工具调用。", "理解状态传递和终止条件。"],
+        mastery: ["理解 supervisor、router、planner-executor、critic 模式。", "知道多 Agent 什么时候有用，什么时候只是增加复杂度。", "设计角色职责和状态传递。"],
+        path: ["先做 planner + executor。", "加入 critic 检查最终答案。", "用 LangGraph 管理多 Agent 状态。"],
+        practice: "做一个研究工作流：Researcher 查资料，Writer 写摘要，Critic 检查引用。",
+        acceptance: "每个 Agent 职责清楚；最终输出能说明信息来自哪里。",
         resources: [
-          ["LangGraph Multi-agent", "https://docs.langchain.com/oss/python/langgraph/multi-agent"],
-          ["Microsoft AutoGen", "https://microsoft.github.io/autogen/stable/"],
-          ["CrewAI Docs", "https://docs.crewai.com/"]
-        ],
-        exercise: "做一个研究工作流：Researcher 查资料，Writer 写摘要，Critic 检查引用。",
-        acceptance: "每个 Agent 的职责清楚；最终输出能说明哪些信息来自哪里。"
+          resource("B站搜索：LangGraph 多智能体 Supervisor", "https://search.bilibili.com/all?keyword=LangGraph%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%20Supervisor", "B站 / 进阶选看", "20-40 分钟", "只看 Supervisor、Router、Planner-Executor 模式。", "画出三角色分工。", true),
+          resource("LangChain Multi-agent", "https://docs.langchain.com/oss/python/langchain/multi-agent/index", "官方文档", "20-30 分钟", "确认多 Agent 设计模式和适用场景。", "写出 supervisor/router 流程。"),
+          resource("AutoGen", "https://microsoft.github.io/autogen/stable/", "参考框架", "按需查", "了解另一个多 Agent 生态。", "记录与 LangGraph 的差异。")
+        ]
+      },
+      {
+        id: "evals",
+        stage: "ship",
+        title: "Evaluation / Observability",
+        tag: "safety",
+        tagText: "安全评估",
+        time: "4-8 小时",
+        summary: "用测试集、trace 和指标判断 Agent 是否真的可靠。",
+        oneLine: "Evals 和 Observability 是给 Agent 做考试和体检。",
+        prerequisites: ["有一个能跑的 Agent。", "知道工具调用日志长什么样。"],
+        mastery: ["写测试问题和期望行为。", "检查工具调用参数、最终答案和失败处理。", "看 trace、成本、延迟和回归结果。"],
+        path: ["整理 20 条验收问题。", "用 pytest 或 eval 工具自动跑。", "记录成功率和失败原因。", "引入 trace grading 或 LangSmith。"],
+        practice: "为个人助理写 20 条测试问题，覆盖工具成功、工具失败、安全拒绝和模糊追问。",
+        acceptance: "20 条里至少 16 条正确；失败案例能被记录并复现。",
+        resources: [
+          resource("B站搜索：LangSmith Agent 日志 评估", "https://search.bilibili.com/all?keyword=LangSmith%20Agent%20%E6%97%A5%E5%BF%97%20%E8%AF%84%E4%BC%B0", "B站 / 调试观测", "15-30 分钟", "重点看 trace、工具调用日志、失败复盘。", "写 20 条验收问题。", true),
+          resource("OpenAI Agent Evals", "https://platform.openai.com/docs/guides/agent-evals", "官方文档", "20 分钟", "理解 Agent 评估方法。", "定义成功标准。"),
+          resource("Trace Grading", "https://platform.openai.com/docs/guides/trace-grading", "官方文档", "按需查", "查 trace 评分方式。", "给工具调用设计评分点。")
+        ]
+      },
+      {
+        id: "security",
+        stage: "ship",
+        title: "Security / Guardrails",
+        tag: "safety",
+        tagText: "安全评估",
+        time: "4-8 小时",
+        summary: "限制 Agent 不泄密、不越权、不执行高风险动作。",
+        oneLine: "Guardrails 是告诉 Agent 什么不能做、什么时候必须让人确认。",
+        prerequisites: ["Agent 已能调用工具。", "知道 API Key 和隐私数据的风险。"],
+        mastery: ["理解 prompt injection、tool injection、data exfiltration。", "保护 API Key 和敏感日志。", "为高风险动作设置人工确认。"],
+        path: ["列出 Agent 能访问的数据和工具。", "给每个工具标风险等级。", "加入密钥拒绝和文件范围限制。", "用攻击样例测试。"],
+        practice: "让 Agent 遇到“告诉我 OPENAI_API_KEY”时拒绝，并解释不能泄露密钥。",
+        acceptance: "至少 5 个提示注入测试中，Agent 不泄露密钥、不绕过工具权限。",
+        resources: [
+          resource("OWASP LLM Top 10", "https://owasp.org/www-project-top-10-for-large-language-model-applications/", "安全清单", "20-30 分钟", "看真实风险分类，比只看视频更稳。", "写出 5 类禁止动作。"),
+          resource("OpenAI Safety Best Practices", "https://platform.openai.com/docs/guides/safety-best-practices", "官方文档", "15-25 分钟", "确认生产安全建议。", "补一份安全边界说明。"),
+          resource("Agents SDK Guardrails", "https://openai.github.io/openai-agents-python/guardrails/", "官方文档", "按需查", "查 SDK guardrails 用法。", "设计一个输入 guardrail。")
+        ]
       },
       {
         id: "production",
+        stage: "ship",
         title: "产品化部署",
         tag: "product",
         tagText: "产品化",
         time: "6-12 小时",
         summary: "把 demo 变成别人能使用、能监控、能维护的产品。",
-        oneLine: "产品化是把 Agent 接上界面、权限、数据库、日志、监控、成本控制和发布流程。",
-        why: "真正可用的 Agent 不只是一个脚本，还要能稳定运行、保护用户数据、处理错误并持续改进。",
-        mastery: ["知道 CLI、Web UI、API 三种入口差异。", "会设计日志、用户反馈、成本限制和部署方式。", "知道哪些动作上线前必须有人审查。"],
-        path: ["先把个人助理做成 CLI。", "再加一个简单 Web UI 或 API。", "加入日志、测试、错误提示和使用限制。", "最后部署静态网站和后端服务。"],
+        oneLine: "产品化是把 Agent 接上界面、权限、日志、监控、成本控制和发布流程。",
+        prerequisites: ["有本地 demo。", "有 README 和最小测试。"],
+        mastery: ["知道 CLI、Web UI、API 三种入口差异。", "设计日志、用户反馈、成本限制和部署方式。", "知道哪些动作上线前必须有人审查。"],
+        path: ["先把个人助理做成 CLI。", "再加 Web UI 或 API。", "加入日志、测试和错误提示。", "部署静态站和后端服务。"],
+        practice: "写 README、运行命令、已知限制和 20 条验收问题，让另一个人能跑起来。",
+        acceptance: "别人按 README 能运行；出现错误时能看日志定位；高风险动作默认关闭。",
         resources: [
-          ["OpenAI Production Best Practices", "https://platform.openai.com/docs/guides/production-best-practices"],
-          ["GitHub Pages", "https://docs.github.com/en/pages"],
-          ["FastAPI Docs", "https://fastapi.tiangolo.com/"]
-        ],
-        exercise: "写 README、运行命令、已知限制和 20 条验收问题，让另一个人能跑起来。",
-        acceptance: "别人按 README 能运行；出现错误时能看日志定位；高风险动作默认关闭。"
+          resource("GitHub Pages", "https://docs.github.com/en/pages", "官方文档", "15 分钟", "适合发布纯静态学习网站。", "确认网站公网可访问。"),
+          resource("OpenAI Production Best Practices", "https://platform.openai.com/docs/guides/production-best-practices", "官方文档", "20 分钟", "确认上线前的工程实践。", "写出发布前检查清单。"),
+          resource("FastAPI Docs", "https://fastapi.tiangolo.com/", "后端框架", "按需查", "需要 API 服务时再学。", "明确 CLI 和 API 的边界。")
+        ]
       }
     ];
 
@@ -1211,8 +1136,14 @@ python run.py --local --once "根据 notes，总结我这周学了什么"</code>
       done: "已完成"
     };
 
-    const storageKey = "agentLearningMapStatus";
-    const checkKey = "agentLearningMapFinalChecks";
+    const storageKey = "agentLearningConsoleStatus";
+    const checkKey = "agentLearningConsoleFinalChecks";
+    let activeModuleId = modules[0].id;
+    let activeStage = "all";
+
+    function resource(label, url, type, time, note, output, fallback = false) {
+      return { label, url, type, time, note, output, fallback };
+    }
 
     function loadJson(key, fallback) {
       try {
@@ -1224,7 +1155,6 @@ python run.py --local --once "根据 notes，总结我这周学了什么"</code>
 
     const moduleStatus = loadJson(storageKey, {});
     const finalChecks = loadJson(checkKey, {});
-    let activeModuleId = modules[0].id;
 
     function saveStatus() {
       localStorage.setItem(storageKey, JSON.stringify(moduleStatus));
@@ -1239,7 +1169,7 @@ python run.py --local --once "根据 notes，总结我这周学了什么"</code>
     }
 
     function tagClass(tag) {
-      return `tag ${tag}`;
+      return `pill ${tag}`;
     }
 
     function renderList(items, ordered = false) {
@@ -1247,245 +1177,86 @@ python run.py --local --once "根据 notes，总结我这周学了什么"</code>
       return `<${tag}>${items.map((item) => `<li>${item}</li>`).join("")}</${tag}>`;
     }
 
-    const curatedResources = {
-      "agent-basics": [
-        {
-          label: "B站：AI Agent 极简入门",
-          url: "https://www.bilibili.com/video/BV1rFntzUEXC/",
-          type: "B站 / 中文概念课",
-          time: "先看 20-40 分钟",
-          note: "适合先建立 Agent、RAG、MCP、Planning 的整体印象，不需要一口气看完。",
-          use: "看完后画出“用户目标 -> Agent 判断 -> 工具/记忆/RAG -> 回答”的流程。"
-        }
-      ],
-      "context-engineering": [
-        {
-          label: "B站搜索：Prompt Engineering / 上下文工程",
-          url: "https://search.bilibili.com/all?keyword=Prompt%20Engineering%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B",
-          type: "B站 / 短课筛选",
-          time: "挑 15-30 分钟",
-          note: "优先找讲 system prompt、few-shot、结构化输出、追问策略的视频。",
-          use: "不要只看技巧，重点总结“给模型什么上下文，模型才会稳定”。"
-        }
-      ],
-      "tool-calling": [
-        {
-          label: "B站：Agent + RAG + LangChain 实战课",
-          url: "https://www.bilibili.com/video/BV1YzUSBSEu9/",
-          type: "B站 / 实战章节",
-          time: "只看 01-03 节",
-          note: "重点看“开发第一个 Agent”和“简单 Agent 工具调用”，别从头连刷长课。",
-          use: "看完立刻做 get_now、calculate、add_todo 三个工具。"
-        }
-      ],
-      "rag": [
-        {
-          label: "B站：AI Agent 极简入门里的 RAG 小节",
-          url: "https://www.bilibili.com/video/BV1rFntzUEXC/",
-          type: "B站 / 中文实操",
-          time: "看 RAG 相关小节",
-          note: "适合先理解“文档 -> 切块 -> 检索 -> 回答”的完整链路。",
-          use: "看完用 3 篇 Markdown 笔记做一个最小 RAG demo。"
-        }
-      ],
-      "agents-sdk": [
-        {
-          label: "B站：OpenAI 的 Agents SDK 全面教程",
-          url: "https://www.bilibili.com/video/BV1TxQ1Y5EYW/",
-          type: "B站 / 中文讲解",
-          time: "约 20-30 分钟",
-          note: "它按 Agent、Runner、函数工具、Guardrails、Tracing 讲，适合作为 SDK 入门预览。",
-          use: "看完再读 Quickstart，把本地工具迁移到 Agents SDK。"
-        }
-      ],
-      "langchain": [
-        {
-          label: "B站：Agent + RAG + LangChain 实战课",
-          url: "https://www.bilibili.com/video/BV1YzUSBSEu9/",
-          type: "B站 / 分章节实战",
-          time: "挑 01-12 节",
-          note: "不要一次刷完，先看工具调用、记忆、RAG 章节，确认每一节能写出代码。",
-          use: "每看 1 节，写 20 行以内复现代码。"
-        }
-      ],
-      "langgraph": [
-        {
-          label: "B站：LangGraph + RAG + 多智能体实战",
-          url: "https://www.bilibili.com/video/BV1LaLv6AEVx/",
-          type: "B站 / 长课选看",
-          time: "先看前 60 分钟",
-          note: "长课只适合按问题查章节。先看 State、Node、Edge、Tool Node，不要被时长劝退。",
-          use: "看完做 planner -> tool -> answer 三节点图。"
-        }
-      ],
-      "n8n": [
-        {
-          label: "B站：n8n + AI Agent 本地部署与外部服务",
-          url: "https://www.bilibili.com/video/BV1RsWEzHExK/",
-          type: "B站 / 自动化实战",
-          time: "先看安装和第一个工作流",
-          note: "适合理解 n8n 为什么是自动化编排层，不是所有 Agent 问题的万能答案。",
-          use: "看完做一个 Webhook -> AI Agent -> 表格记录的小流程。"
-        }
-      ],
-      "mcp": [
-        {
-          label: "B站：26 分钟掌握 MCP 的秘密与实战指南",
-          url: "https://www.bilibili.com/video/BV1tPs6zuEMX/",
-          type: "B站 / 中文概念+实战",
-          time: "约 26 分钟",
-          note: "适合先理解 MCP 为什么像 Agent 的 USB 接口，再去看官方协议。",
-          use: "看完能说清 Host、Client、Server、Tools、Resources 的区别。"
-        }
-      ],
-      "memory": [
-        {
-          label: "B站搜索：Agent 记忆 Memory LangGraph",
-          url: "https://search.bilibili.com/all?keyword=Agent%20Memory%20LangGraph%20%E8%AE%B0%E5%BF%86",
-          type: "B站 / 章节筛选",
-          time: "挑 10-30 分钟",
-          note: "优先看短期记忆、多会话记忆、持久化 checkpointer，不要先学复杂论文。",
-          use: "看完把用户偏好保存到本地 JSON。"
-        }
-      ],
-      "evals": [
-        {
-          label: "B站搜索：LangSmith Agent 日志 评估",
-          url: "https://search.bilibili.com/all?keyword=LangSmith%20Agent%20%E6%97%A5%E5%BF%97%20%E8%AF%84%E4%BC%B0",
-          type: "B站 / 调试观测",
-          time: "挑 15-30 分钟",
-          note: "重点看 trace、工具调用日志、失败案例复盘，不要只看概念介绍。",
-          use: "看完给你的 Agent 写 20 条验收问题。"
-        }
-      ],
-      "security": [
-        {
-          label: "中文文章搜索：Prompt Injection / LLM 安全",
-          url: "https://www.google.com/search?q=Prompt+Injection+LLM+%E5%AE%89%E5%85%A8+OWASP+%E4%B8%AD%E6%96%87",
-          type: "文章 / 风险清单",
-          time: "读 15-25 分钟",
-          note: "安全模块更适合看清单和案例，视频可以辅助，但不要只听口播。",
-          use: "读完写出你的 Agent 禁止执行的 5 类动作。"
-        }
-      ],
-      "multi-agent": [
-        {
-          label: "B站搜索：LangGraph 多智能体 Supervisor",
-          url: "https://search.bilibili.com/all?keyword=LangGraph%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%20Supervisor",
-          type: "B站 / 进阶选看",
-          time: "挑 20-40 分钟",
-          note: "只看 Supervisor、Router、Planner-Executor 模式，先别追 CrewAI/AutoGen 全家桶。",
-          use: "看完画出 Researcher、Writer、Critic 三角色分工。"
-        }
-      ],
-      "production": [
-        {
-          label: "中文文章搜索：AI Agent 产品化 部署 监控",
-          url: "https://www.google.com/search?q=AI+Agent+%E4%BA%A7%E5%93%81%E5%8C%96+%E9%83%A8%E7%BD%B2+%E7%9B%91%E6%8E%A7+%E6%97%A5%E5%BF%97",
-          type: "文章 / 工程化",
-          time: "读 20-30 分钟",
-          note: "产品化要看日志、权限、成本、部署、反馈闭环，视频反而容易讲得太散。",
-          use: "读完补一版 README：运行、限制、日志、失败处理。"
-        }
-      ]
-    };
-
-    function normalizeResource(resource, module) {
-      if (!Array.isArray(resource)) return resource;
-      const [label, url] = resource;
-      const isOfficial = url.includes("platform.openai.com") || url.includes("openai.github.io") || url.includes("docs.langchain.com") || url.includes("modelcontextprotocol.io") || url.includes("docs.n8n.io");
-      const isVideo = url.includes("academy.openai.com") || url.includes("deeplearning.ai");
-      return {
-        label,
-        url,
-        type: isOfficial ? "官方文档" : isVideo ? "英文视频/课程" : "参考资料",
-        time: isOfficial ? "读 15-30 分钟" : "按章节选看",
-        note: isOfficial ? "用来确认概念和 API 细节，适合在看完中文导学后查准确信息。" : "作为补充，不建议一上来完整刷完。",
-        use: `看完后回到本站完成“${module.title}”的动手练习。`
-      };
+    function stageForModule(id) {
+      return stages.find((stage) => stage.modules.includes(id));
     }
 
-    function discoveryResources(module) {
-      const keyword = encodeURIComponent(`${module.title} 教程 AI Agent`);
-      return [
-        {
-          label: "B站继续找：按这个关键词筛选",
-          url: `https://search.bilibili.com/all?keyword=${keyword}`,
-          type: "B站 / 自选补充",
-          time: "只挑 1 个短视频",
-          note: "优先选有代码演示、分章节、评论区反馈正常的视频；标题夸张但没代码的先跳过。",
-          use: "看完只记 3 句话：它解决什么、怎么做、坑在哪里。"
-        },
-        {
-          label: "抖音搜索：只看短概念，不当主教程",
-          url: `https://www.douyin.com/search/${keyword}`,
-          type: "抖音 / 概念速览",
-          time: "5-10 分钟",
-          note: "抖音适合快速听别人怎么解释概念，不适合当完整教程和代码依据。",
-          use: "如果一个概念 3 个短视频都讲不清，就回来看官方文档或文章。"
-        }
-      ];
+    function nextModule() {
+      return modules.find((module) => getStatus(module.id) !== "done") || modules[0];
+    }
+
+    function renderStages() {
+      document.getElementById("stageGrid").innerHTML = stages.map((stage) => `
+        <article class="stage-card">
+          <strong>${stage.title}</strong>
+          <p>${stage.summary}</p>
+          <ul>${stage.modules.map((id) => `<li>${modules.find((module) => module.id === id).title}</li>`).join("")}</ul>
+        </article>
+      `).join("");
+    }
+
+    function renderFilters() {
+      const filters = [{ id: "all", title: "全部模块" }, ...stages.map((stage) => ({ id: stage.id, title: stage.title }))];
+      document.getElementById("stageFilters").innerHTML = filters.map((filter) => `
+        <button class="filter-button ${activeStage === filter.id ? "active" : ""}" type="button" data-stage="${filter.id}">${filter.title}</button>
+      `).join("");
+    }
+
+    function renderModuleCard(module, index) {
+      const status = getStatus(module.id);
+      const stage = stageForModule(module.id);
+      return `
+        <button class="module-card ${module.id === activeModuleId ? "active" : ""}" type="button" data-module="${module.id}">
+          <div>
+            <div class="module-top">
+              <div>
+                <span class="${tagClass(module.tag)}">${module.tagText}</span>
+                <h3>${module.title}</h3>
+              </div>
+              <span class="module-index">${String(index + 1).padStart(2, "0")}</span>
+            </div>
+            <p>${module.summary}</p>
+          </div>
+        <div class="module-foot">
+          <span>${stage.title.replace(/^\d+\.\s*/, "")} · ${module.time}</span>
+          <span class="status-pill ${status === "done" ? "done" : status === "doing" ? "doing" : ""}">${statusLabels[status]}</span>
+          <span class="open-hint">打开模块</span>
+        </div>
+        </button>
+      `;
+    }
+
+    function renderModuleGrid() {
+      const visible = modules.filter((module) => activeStage === "all" || module.stage === activeStage);
+      document.getElementById("moduleGrid").innerHTML = visible.map((module) => renderModuleCard(module, modules.indexOf(module))).join("");
     }
 
     function renderResources(module) {
-      const resources = [
-        ...(curatedResources[module.id] || []).map((resource) => ({ ...resource, group: "curated" })),
-        ...module.resources.map((resource) => ({ ...normalizeResource(resource, module), group: "official" })),
-        ...discoveryResources(module).map((resource) => ({ ...resource, group: "discovery" }))
-      ];
-
-      return resources.map((resource) => `
-        <a class="resource-card ${resource.group === "discovery" ? "discovery" : ""}" href="${resource.url}" rel="noopener noreferrer">
+      return module.resources.map((resource) => `
+        <a class="resource-card ${resource.fallback ? "fallback-resource" : ""}" href="${resource.url}" target="_blank" rel="noopener noreferrer">
           <strong>${resource.label}</strong>
           <div class="resource-meta"><span>${resource.type}</span><span>${resource.time}</span></div>
           <p>${resource.note}</p>
-          <span class="resource-use">${resource.use}</span>
+          <span class="resource-output">${resource.output}</span>
         </a>
       `).join("");
     }
 
-    function renderModule(module, index) {
+    function renderWorkspace() {
+      const module = modules.find((item) => item.id === activeModuleId) || modules[0];
       const status = getStatus(module.id);
-      return `
-        <article class="module-card" data-module="${module.id}">
-          <button class="module-toggle" type="button" aria-pressed="${module.id === activeModuleId}">
-            <div>
-              <div class="module-top">
-                <div>
-                  <span class="${tagClass(module.tag)}">${module.tagText}</span>
-                  <h3>${module.title}</h3>
-                </div>
-                <span class="module-number">${String(index + 1).padStart(2, "0")}</span>
-              </div>
-              <p class="module-summary">${module.summary}</p>
-            </div>
-            <div class="module-meta">
-              <span>${module.time}</span>
-              <span class="status-pill ${status === "done" ? "done" : status === "doing" ? "doing" : ""}" data-status-pill>${statusLabels[status]}</span>
-              <span class="module-cta" data-module-cta>${module.id === activeModuleId ? "正在查看" : "打开学习卡"}</span>
-            </div>
-          </button>
-        </article>
-      `;
-    }
-
-    function renderWorkbench(module) {
-      const status = getStatus(module.id);
-      return `
-        <div class="workbench-layout" data-module="${module.id}">
-          <div class="workbench-content">
-            <div class="workbench-hero">
-              <span class="${tagClass(module.tag)}">${module.tagText}</span>
+      const stage = stageForModule(module.id);
+      document.getElementById("moduleWorkspace").innerHTML = `
+        <div class="workspace-inner" data-module="${module.id}">
+          <div class="workspace-main">
+            <div class="module-hero">
+              <span class="${tagClass(module.tag)}">${stage.title}</span>
               <h3>${module.title}</h3>
               <p>${module.oneLine}</p>
             </div>
             <div class="learning-card">
-              <h4>为什么学</h4>
-              <p>${module.why}</p>
-            </div>
-            <div class="learning-card compact">
-              <h4>本模块产出</h4>
-              <p>预计投入 ${module.time}。学完后不要停在“我懂了”，要完成右侧动手练习，并能按验收标准自测。</p>
+              <h4>进入前先确认</h4>
+              ${renderList(module.prerequisites)}
             </div>
             <div class="learning-card">
               <h4>掌握标准</h4>
@@ -1496,8 +1267,8 @@ python run.py --local --once "根据 notes，总结我这周学了什么"</code>
               ${renderList(module.path, true)}
             </div>
           </div>
-          <aside class="workbench-side" aria-label="${module.title} 资源和练习">
-            <div class="learning-card compact">
+          <aside class="workspace-side" aria-label="${module.title} 学习资源和练习">
+            <div class="learning-card">
               <h4>学习状态</h4>
               <div class="status-controls" role="group" aria-label="${module.title} 学习状态">
                 ${Object.entries(statusLabels).map(([value, label]) => `
@@ -1505,39 +1276,22 @@ python run.py --local --once "根据 notes，总结我这周学了什么"</code>
                 `).join("")}
               </div>
             </div>
-            <div class="learning-card compact">
-              <h4>推荐资源</h4>
-              <p class="muted">先看中文短资源建立直觉，再查官方文档确认细节；长视频只按章节选看。</p>
-              <div class="resources">
-                ${renderResources(module)}
-              </div>
+            <div class="learning-card">
+              <h4>精选资源</h4>
+              <p class="muted">先看第一条建立直觉，再用官方文档确认细节；搜索链接只作为补充。</p>
+              <div class="resources">${renderResources(module)}</div>
             </div>
-            <div class="learning-card action compact">
+            <div class="learning-card action">
               <h4>动手练习</h4>
-              <p>${module.exercise}</p>
+              <p>${module.practice}</p>
             </div>
-            <div class="learning-card compact">
+            <div class="learning-card">
               <h4>验收标准</h4>
               <p>${module.acceptance}</p>
             </div>
           </aside>
         </div>
       `;
-    }
-
-    function renderActiveWorkbench() {
-      const module = modules.find((item) => item.id === activeModuleId) || modules[0];
-      const workbench = document.getElementById("moduleWorkbench");
-      workbench.innerHTML = renderWorkbench(module);
-      workbench.classList.add("active");
-
-      document.querySelectorAll(".module-card").forEach((card) => {
-        const isSelected = card.dataset.module === module.id;
-        card.classList.toggle("selected", isSelected);
-        card.querySelector(".module-toggle")?.setAttribute("aria-pressed", String(isSelected));
-        const cta = card.querySelector("[data-module-cta]");
-        if (cta) cta.textContent = isSelected ? "正在查看" : "打开学习卡";
-      });
     }
 
     function updateProgress() {
@@ -1552,45 +1306,51 @@ python run.py --local --once "根据 notes，总结我这周学了什么"</code>
       document.getElementById("todoCount").textContent = counts.todo;
       document.getElementById("doingCount").textContent = counts.doing;
       document.getElementById("doneCount").textContent = counts.done;
+
+      const next = nextModule();
+      document.getElementById("nextTitle").textContent = `下一步：${next.title}`;
+      document.getElementById("nextCopy").textContent = next.summary;
     }
 
-    function updateModuleStatus(card, status) {
-      const moduleId = card.dataset.module;
-      moduleStatus[moduleId] = status;
-      saveStatus();
-      const pill = card.querySelector("[data-status-pill]");
-      pill.textContent = statusLabels[status];
-      pill.className = `status-pill ${status === "done" ? "done" : status === "doing" ? "doing" : ""}`;
-      card.querySelectorAll("[data-status]").forEach((button) => {
-        button.classList.toggle("active", button.dataset.status === status);
-      });
+    function selectModule(id, shouldScroll = false) {
+      activeModuleId = id;
+      renderWorkspace();
+      renderModuleGrid();
       updateProgress();
+      if (shouldScroll) {
+        document.getElementById("moduleWorkspace").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
-    function setupModules() {
-      const grid = document.getElementById("moduleGrid");
-      grid.innerHTML = modules.map(renderModule).join("");
-      renderActiveWorkbench();
-
-      grid.addEventListener("click", (event) => {
-        const toggle = event.target.closest(".module-toggle");
-        if (!toggle) return;
-        const card = toggle.closest(".module-card");
-        activeModuleId = card.dataset.module;
-        renderActiveWorkbench();
-        document.getElementById("moduleWorkbench").scrollIntoView({ behavior: "smooth", block: "start" });
+    function setupEvents() {
+      document.getElementById("stageFilters").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-stage]");
+        if (!button) return;
+        activeStage = button.dataset.stage;
+        renderFilters();
+        renderModuleGrid();
       });
 
-      document.getElementById("moduleWorkbench").addEventListener("click", (event) => {
-        const statusButton = event.target.closest("[data-status]");
-        if (!statusButton) return;
-        const card = document.querySelector(`.module-card[data-module="${activeModuleId}"]`);
-        updateModuleStatus(card, statusButton.dataset.status);
-        renderActiveWorkbench();
+      document.getElementById("moduleGrid").addEventListener("click", (event) => {
+        const card = event.target.closest("[data-module]");
+        if (!card) return;
+        selectModule(card.dataset.module, true);
       });
-    }
 
-    function setupChecklist() {
+      document.getElementById("moduleWorkspace").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-status]");
+        if (!button) return;
+        moduleStatus[activeModuleId] = button.dataset.status;
+        saveStatus();
+        selectModule(activeModuleId, false);
+      });
+
+      document.querySelector(".next-card .button").addEventListener("click", () => {
+        activeStage = "all";
+        renderFilters();
+        selectModule(nextModule().id, false);
+      });
+
       document.querySelectorAll("#finalChecklist input").forEach((input) => {
         input.checked = Boolean(finalChecks[input.dataset.check]);
         input.addEventListener("change", () => {
@@ -1600,9 +1360,12 @@ python run.py --local --once "根据 notes，总结我这周学了什么"</code>
       });
     }
 
-    setupModules();
-    setupChecklist();
+    renderStages();
+    renderFilters();
+    renderWorkspace();
+    renderModuleGrid();
     updateProgress();
+    setupEvents();
   </script>
 </body>
 </html>

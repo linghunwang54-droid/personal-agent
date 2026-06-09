@@ -1,8 +1,14 @@
 # Personal Agent 学习项目
 
-这是一个用来学习 Agent 开发的本地项目和静态学习网站。新版网站不再是简单的 8 周说明页，而是一个 **Agent 开发知识地图**：点击每个知识点，会展开解释、学习路径、推荐资源、动手练习和验收标准。
+这是一个用来学习 Agent 开发的本地项目和静态学习网站。新版首页是一个 **Agent 开发学习控制台**：你可以按阶段筛选知识点，打开模块工作台，查看概念、前置知识、学习路径、精选资源、动手练习和验收标准。
 
-## 1. 打开学习网站
+公网地址：
+
+```text
+https://linghunwang54-droid.github.io/personal-agent/
+```
+
+## 本地预览学习网站
 
 在项目目录运行：
 
@@ -23,40 +29,30 @@ http://localhost:8765/index.html
 & "C:\Users\lll\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m http.server 8765
 ```
 
-## 2. 网站内容
+## 网站内容
 
-学习网站覆盖这些 Agent 开发知识点：
+学习控制台覆盖 14 个 Agent 开发模块：
 
 - Agent 基础概念
 - Prompt / Context Engineering
 - Tool Calling
 - RAG 检索增强生成
 - OpenAI Agents SDK
+- Memory 记忆系统
 - LangChain
 - LangGraph
 - n8n 自动化
 - MCP 工具协议
-- Memory 记忆系统
+- Multi-agent 多 Agent
 - Evaluation / Observability
 - Security / Guardrails
-- Multi-agent 多 Agent
 - 产品化部署
 
-每个模块都包含：
+页面会把模块状态保存到当前浏览器的 `localStorage`。刷新页面后，`未开始`、`学习中`、`已完成` 的状态会保留。
 
-- 一句话解释
-- 为什么学
-- 掌握标准
-- 学习路径
-- 推荐资源
-- 动手练习
-- 验收标准
+## 本地 Agent 练习
 
-学习状态会保存在当前浏览器的 `localStorage`，刷新页面后仍然保留。
-
-## 3. 本地 Agent 练习模式
-
-这个项目也包含一个简单的本地个人助理 Agent 练习程序。不需要 API Key，可以先跑通工具和流程：
+这个仓库也包含一个简单的本地个人助理 Agent 练习程序。无 API Key 时可以先跑本地模式，练习工具调用、待办、计算和笔记搜索流程：
 
 ```powershell
 python run.py --local
@@ -71,7 +67,7 @@ python run.py --local --once "列出我的待办"
 python run.py --local --once "根据 notes，总结我这周学了什么"
 ```
 
-## 4. OpenAI Agents SDK 模式
+## OpenAI Agents SDK 模式
 
 设置 API Key 后，不加 `--local` 会尝试使用 OpenAI Agents SDK：
 
@@ -87,11 +83,11 @@ python run.py
 - OpenAI Agents Guide: https://platform.openai.com/docs/guides/agents
 - Function Calling: https://platform.openai.com/docs/guides/function-calling
 
-## 5. 项目结构
+## 项目结构
 
 ```text
 personal-agent/
-  index.html          # Agent 开发知识地图网站
+  index.html          # Agent 开发学习控制台
   DEPLOY.md           # GitHub Pages 发布说明
   src/personal_agent/
     cli.py            # 命令行入口
@@ -105,7 +101,7 @@ personal-agent/
   tests/              # pytest 测试
 ```
 
-## 6. 运行测试
+## 测试
 
 ```powershell
 pytest
@@ -117,12 +113,6 @@ pytest
 & "C:\Users\lll\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m pytest
 ```
 
-## 7. 公网发布
+## 公网发布
 
-公网发布推荐使用 GitHub Pages。详细步骤见 [DEPLOY.md](DEPLOY.md)。
-
-发布后的链接通常类似：
-
-```text
-https://你的用户名.github.io/personal-agent/
-```
+本项目推荐用 GitHub Pages 发布静态网站。详细步骤见 [DEPLOY.md](DEPLOY.md)。

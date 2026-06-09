@@ -1,6 +1,18 @@
 # 发布到 GitHub Pages
 
-这个项目是纯静态网页，不需要 Node、Vite、React 或构建命令。GitHub Pages 可以直接托管 `index.html`。
+这个项目是纯静态网页，不需要 Node、Vite、React 或构建命令。GitHub Pages 可以直接托管仓库根目录里的 `index.html`。
+
+当前仓库地址：
+
+```text
+https://github.com/linghunwang54-droid/personal-agent.git
+```
+
+发布后的公网地址：
+
+```text
+https://linghunwang54-droid.github.io/personal-agent/
+```
 
 ## 1. 本地预览
 
@@ -15,52 +27,51 @@ python -m http.server 8765
 http://localhost:8765/index.html
 ```
 
-## 2. 创建 GitHub 仓库
+## 2. 提交并推送
 
-1. 打开 https://github.com/new
-2. Repository name 填 `personal-agent`
-3. 选择 Public 或 Private
-4. 创建仓库
-
-## 3. 推送代码
-
-如果 `personal-agent` 是一个独立仓库，可以在项目目录运行：
+确认只提交网站和文档相关文件：
 
 ```powershell
-git init
-git add .
-git commit -m "Create agent learning map"
-git branch -M main
-git remote add origin https://github.com/你的用户名/personal-agent.git
-git push -u origin main
+git status --short
+git add index.html README.md DEPLOY.md
+git commit -m "Redesign agent learning console"
+git push origin main
 ```
 
-如果你在外层仓库里管理这个项目，只提交并推送包含 `personal-agent/` 的更改即可。
+注意：如果工作区里还有 `src/personal_agent/rag.py`、`scripts/`、`start-rag.bat` 等未完成改动，不要把它们一起 `git add .`。
 
-## 4. 开启 GitHub Pages
+## 3. 开启 GitHub Pages
 
-1. 进入 GitHub 仓库页面
-2. 打开 Settings
-3. 打开 Pages
-4. Source 选择 `Deploy from a branch`
-5. Branch 选择 `main`
-6. Folder 选择 `/root`
-7. 保存后等待 GitHub 生成链接
+1. 打开 GitHub 仓库页面。
+2. 进入 `Settings`。
+3. 打开 `Pages`。
+4. `Source` 选择 `Deploy from a branch`。
+5. `Branch` 选择 `main`。
+6. `Folder` 选择 `/root`。
+7. 保存后等待 GitHub 生成或更新页面。
 
-常见链接格式：
+GitHub Pages 通常需要几十秒到几分钟刷新。为了避开浏览器缓存，可以访问：
 
 ```text
-https://你的用户名.github.io/personal-agent/
+https://linghunwang54-droid.github.io/personal-agent/?v=2
 ```
 
-如果你把 `personal-agent/` 放在一个更大的仓库子目录里，GitHub Pages 不能直接选择任意深层目录。最简单的做法是把这个静态站点作为独立仓库发布，或者把 `index.html` 放到仓库根目录。
+## 4. 发布前检查
 
-## 5. 发布前检查
+- `index.html` 打开后中文不乱码。
+- `.nojekyll` 存在。
+- 顶部进度、模块筛选、模块切换都可用。
+- 学习状态切换后刷新仍保留。
+- 精选资源链接会在新标签页打开。
+- 手机宽度下没有横向溢出，按钮和中文不重叠。
+- README 中的本地预览命令可用。
 
-- `index.html` 打开后中文不乱码
-- `.nojekyll` 存在
-- 所有学习资源链接可以点击
-- 知识模块点击后能展开详情
-- 学习状态切换后刷新仍保留
-- 命令行代码块在手机上可以横向滚动
-- README 中的本地预览命令可用
+## 5. 常见问题
+
+如果公网链接打不开，优先检查：
+
+- 仓库是否已经 push 到 GitHub。
+- GitHub Pages 是否选择了 `main` 和 `/root`。
+- 仓库根目录是否有 `index.html`。
+- 页面是否还在部署中，可以等 1-3 分钟再刷新。
+- 浏览器是否缓存了旧版页面，可以在网址后加 `?v=2`。
